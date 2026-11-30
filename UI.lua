@@ -264,7 +264,7 @@ local function MakeDropdown(label, y, getChoices, onPick, width)
         menu:Show()
         openMenu = menu
     end)
-    return { SetText = function(_, s) btn:SetText(s) end }
+    return { SetText = function(_, s) btn:SetText(s) end, frame = btn }
 end
 
 local CAT_WORD = { book = "Library book", bag = "Cozy Sleeping Bag step", pet = "Companion pet", secret = "Secret or extra", bagq = "Bag or storage", perk = "Gear or perk", toy = "Oddity step", custom = "My own list" }
@@ -630,8 +630,17 @@ local function RefreshBody()
     end
 end
 
+local refreshReported
 function UI.Refresh()
-    T.View(RefreshBody)
+    local ok, err = xpcall(function() T.View(RefreshBody) end, function(e)
+        return tostring(e) .. "\n" .. (debugstack and debugstack(2, 8, 0) or "")
+    end)
+    if not ok and not refreshReported then
+        refreshReported = true
+        if ns.db then ns.db.lastRefreshError = tostring(err) end
+        ns.Print("the list failed to draw; the cause is saved in /issues")
+        if _G.DavidIssues and _G.DavidIssues.Add then pcall(_G.DavidIssues.Add, "Whatnot", "lua", "list refresh", err) end
+    end
     UI.RefreshTracker()
 end
 
@@ -883,7 +892,7 @@ local function BuildWindow()
     W.status:SetText("Tick the box when finished. Track shows it on your maps. Go points your arrow at it.")
     W.faction = W:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     -- tied to the character picker (not to the title, which a window look can move), so it can never sit on top of it
-    W.faction:SetPoint("RIGHT", W.who, "LEFT", -8, 0)
+    W.faction:SetPoint("RIGHT", W.who.frame, "LEFT", -8, 0)
     W.faction:SetWidth(170) W.faction:SetJustifyH("RIGHT") W.faction:SetWordWrap(false)
 
     ApplyLook()
@@ -892,11 +901,20 @@ local function BuildWindow()
     if ns.WinLook then pcall(ns.WinLook.Attach, "main", W) end
 end
 
+local function EnsureWindow()
+    if W then return end
+    local ok, err = xpcall(BuildWindow, function(e) return tostring(e) .. "\n" .. (debugstack and debugstack(2, 8, 0) or "") end)
+    if not ok then
+        if ns.db then ns.db.lastBuildError = tostring(err) end
+        ns.Print("the window failed to build: " .. tostring(err):sub(1, 400))
+        if _G.DavidIssues and _G.DavidIssues.Add then pcall(_G.DavidIssues.Add, "Whatnot", "lua", "build window", err) end
+    end
+end
 function UI.Toggle()
-    if not W then BuildWindow() end
+    EnsureWindow()
     if W:IsShown() then W:Hide() else W:Show() end
 end
-function UI.Show() if not W then BuildWindow() end W:Show() end
+function UI.Show() EnsureWindow() W:Show() end
 function UI.OpenOptions() if ns.WinLook then ns.WinLook.Toggle() else ns.Print("options are not available.") end end
 
 ---------------------------------------------------------------------------

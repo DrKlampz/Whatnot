@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.4.7
+
+- Fixed: the list window failed to build on first open (blank list, wrong height, shared look not applied) because the Horde/Alliance note was anchored to the character picker incorrectly. Build and draw errors are now reported in /issues
+
 ## v0.4.6
 
 - New: the issue window (/issues) has a "Copy for Discord" button: it puts the issues in a message ready to paste into a Discord DM (add-ons cannot reach Discord themselves). Routine records such as a throttled auction house or a sound that played are filed under Notes, not counted as issues
