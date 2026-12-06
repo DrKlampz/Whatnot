@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.4.8
+
+- New: 24 more corner pieces to choose from under Options and looks > Artwork > Corner pieces: Chinese fret, cloud and wave, Celtic knots, scrollwork, flourishes and geometric styles
+
 ## v0.4.7
 
 - Fixed: the list window failed to build on first open (blank list, wrong height, shared look not applied) because the Horde/Alliance note was anchored to the character picker incorrectly. Build and draw errors are now reported in /issues
