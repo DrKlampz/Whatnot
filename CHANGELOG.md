@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.4.9
+
+- New: a Professions and unlocks list: camp objects and the faction camps, Waylaid Crates and the Favor vendor, skill 300 certifications, Legacy perks, trainers, racials, the Rogue poisons questline and the Mage Comprehend Scroll
+- New: the Cozy Sleeping Bag chain now has its "hand in the note" step at the other faction's plank, so it is 7 steps. The tracker, arrow and waypoint follow you from step to step on their own, and the arrow warns you if you are under level 30 for the Loch Modan dam
+- New: more secrets (Primeval Elemental's chamber, Riverglades Black Market, Scarlet Banner, Traveler's Symbols, Hyjal Postal Clasp, Study the Well), the Ta'shkal hunter tame, the Cenarion Herb Bag pattern, and the Singed Note chain for the Strahnbrad mystery
+- Changed: the tracker is wider, rows grow to fit their text, and it shows the short version (hints stay in the hover tooltip). The Sort button is hidden on the sleeping bag chain, which is always in guide order
+- Updated notes from the Nov and Dec hotfixes: the sleeping bag works in more spots but not while mounted, the Paladin and Warlock class mounts also give Journeyman Riding, and Tauren Cultivation works on Mageroyal
+
 ## v0.4.8
 
 - Fixed: typing a color code in the color picker's box and pressing Apply gave an error on this client; it now sets the color
