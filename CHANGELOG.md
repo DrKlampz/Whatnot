@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.4.11
+
+- Changed: "Oddities" is now "Toys and disguises" and holds the toys and disguises (Alcaz disguise, Traveler's Symbols, Scarlet Hearthstone and Banner, Whimsyfin Delight, Krol'dok Battlegear, the Ironforge Air Rifle) so it is no longer empty for Horde
+- Changed: "Gear and perks" has new groups, Epic chains and Hidden finds, and rows drop wording the group header already says, so names are no longer cut off
+- Fixed: duplicate entries removed (Riverglades black market, Hidden Blade, Tidal Charm, the Rogue poisons and Comprehend Scroll lines); Ta'shkal and Mystmane now show only for Hunters
+
+- New: campfire blueprints, the Blackmaw Pouch, Krol'dok Battlegear, the Tidal Charm, the rare-spawn pets, the Mystmane hunter bear, and an Unsolved mysteries entry
+
 ## v0.4.10
 
 - New: more hidden quests and unlocks: Highway Robbery, Cloak of the Divine Storm, the Rogue secret quests, and the classic epic chains (In Dreams, Darrowshire, Linken's Adventure, The Missing Diplomat, the Blackrock Depths rings, Skull of Impending Doom, Stalvan, and the Duskwood graveyard chains), plus the two unplayable clues, Hidden Blade and Taldramir

@@ -29,7 +29,7 @@ ns.CATS = {
     { id = "secret", name = "Secrets and extras" },
     { id = "bagq",   name = "Bags and storage" },
     { id = "perk",   name = "Gear and perks" },
-    { id = "toy",    name = "Oddities" },
+    { id = "toy",    name = "Toys and disguises" },
     { id = "prof",   name = "Professions and unlocks" },
     { id = "custom", name = "My own list" },
 }
@@ -131,8 +131,10 @@ Step("hillsbrad", "Open the Hastily Rolled-Up Satchel below the Messenger Bag to
 ---------------------------------------------------------------------------
 -- Companion pets (the ones with a known source) and the hidden ones
 ---------------------------------------------------------------------------
-local function Pet(name, src, fac, zone, x, y, key)
-    add({ cat = "pet", name = name, note = src, fac = fac, zone = zone, x = x, y = y, pet = name, key = key })
+local function Pet(name, src, fac, zone, x, y, key, extra)
+    local t = { cat = "pet", name = name, note = src, fac = fac, zone = zone, x = x, y = y, pet = name, key = key }
+    if extra then for k, v in pairs(extra) do t[k] = v end end
+    add(t)
 end
 for _, p in ipairs({ "Bombay", "Cornish Rex", "Orange Tabby", "Silver Tabby" }) do
     Pet(p, "Sold by Donni Anthania, Elwynn Forest.", "A", "elwynn")
@@ -168,7 +170,8 @@ end
 Pet("Spectral Bear Cub", "Legacy reward: 25 Legacy points.", nil)
 Pet("Musical Gustjumper", "Hidden pet. Zephras Isle (51.5, 72.1): stand by the frogs on the rock and type /sing, then pick up the frog that hops next to you and use it.", nil, "zephras", 51.5, 72.1)
 Pet("Excitable Slime", "Hidden pet (Horde). Buy a Nutritious Slime Sludge from Boyle (56.2, 64.6), find the slime in the Undercity canal and /dance at it until it dances back and gives the quest WRIGGLE.", "H", "undercity", 56.2, 64.6)
-Pet("Ta'shkal, Escaped Experiment", "Hunter tame on Mount Hyjal. Find the Corrupted Cat Figurine in the fel pools, then use the Lonely Lantern. Reported around Nov 21; check it in game.", nil, "hyjal")
+Pet("Ta'shkal, Escaped Experiment", "Hunter tame on Mount Hyjal. Find the Corrupted Cat Figurine in the fel pools, then use the Lonely Lantern. Reported around Nov 21; check it in game.", nil, "hyjal", nil, nil, nil, { class = "HUNTER", lvl = 58 })
+Pet("Mystmane", "Hunter bear tame on Zephras Isle, level 13. Reported by one guide; check it in game.", nil, "zephras", nil, nil, nil, { class = "HUNTER", lvl = 13 })
 Pet("Baby Crocolisk", "Hidden pet (Alliance). Drops from Sewer Beast, a level 50 elite in the Stormwind canals. Needs a group.", "A", "stormwind")
 
 -- more companion pets with known sources (exact drop sources are not listed by the guides, so these say where to look)
@@ -213,18 +216,17 @@ Secret(DW .. "10: Prince Tortheldrin", "West wing of Dire Maul. He talks about E
 Secret("Lyn the Ignored", "Secret boss, needs a group. Shadowfang Keep: kill Archmage Arugal and click the book for the Black Tome. At Ambermill's Leyline Focus make the Tome of Dalaran. In the City of Dalaran dungeon kill Atrexis, take the sewer to the purple rune and use the Tome.", nil, nil, nil, { item = "Tome of Dalaran" })
 Secret("Alcaz Operative Disguise", "Secret toy in Alcaz Prison. Do not kill the first boss, The Questioner. Mason Connery at the end needs his key. Take the Document Box to Moonbrook Inn in Westfall (about 43.4, 67.8) and deliver it in Stormwind, Orgrimmar or Booty Bay. Combine 6 Fractured Insignia fragments; the disguise lasts 10 minutes.", nil, nil, nil, { item = "Alcaz Operative Disguise" })
 Secret("Primeval Elemental's chamber", "A hidden room in The Drowned City. Kill the Undying Offering trolls to summon the Primeval Elemental.", nil)
-Secret("Riverglades Black Market", "A goblin tent at Powderfuse Port in the Riverglades. Sells Gift of Galloping and rare materials.", "riverglades")
 Secret("Scarlet Banner", "A cosmetic banner. Collect four Echoes, then use them on the statues in the Scarlet Monastery Library.", nil, nil, nil, { item = "Scarlet Banner" })
 Secret("Traveler's Symbols", "A sign toy in Blackrock Depths, reached by a jumping route (quest Ever After). The reward also includes Premo's Uniform and Student Fodder.", nil, nil, nil, { item = "Traveler's Symbols" })
 Secret("Scarlet Hearthstone (reported)", "A toy that may drop from High General Abbendis at Tyr's Hand. Players report it; the drop chance is unknown.", nil, nil, nil, { item = "Scarlet Hearthstone" })
 Secret("Linken's Boots of Iron (reported)", "Heavy boots in the Drowned City. The drop source is disputed, so check it in game.", nil, nil, nil, { item = "Linken's Boots of Iron" })
 Secret("Hyjal Postal Clasp", "Level 56, +5% running and swimming speed. Same chain as the Hyjal Postal Satchel: take Mending Communications from Sebelia near the Summit of Eternity (about 70.8, 51.4), deliver the mail around Everlook in Winterspring, and finish Top of the Post.", "hyjal", 70.8, 51.4, { lvl = 56, item = "Hyjal Postal Clasp" })
 Secret("Study the Well (unsolved)", "Podcast board, episode 8, points at a well on Mount Hyjal. The numbers on it are disputed and nobody has solved it.", "hyjal")
-Secret("Strahnbrad mystery", "Outside the Strahnbrad forge, Alterac Mountains: hit both bellows with fire damage. Datamined Dec 1 and not seen on live servers yet: a Singed Note, dropped by Syndicate Wizards or Argus Shadow Mages, starts a chain that rewards the Brilliant Cloak.", "alterac", nil, nil, { item = "Brilliant Cloak" })
+Secret("Strahnbrad mystery", "Outside the Strahnbrad forge, Alterac Mountains: hit both bellows with fire damage. Another guide says it is solved and also rewards an Ancient Fire Elemental (Horde confirmed). Datamined Dec 1 and not seen on live servers yet in other lists: a Singed Note, dropped by Syndicate Wizards or Argus Shadow Mages, starts a chain that rewards the Brilliant Cloak.", "alterac", nil, nil, { item = "Brilliant Cloak" })
 Secret("Embrace of the Viper", "Druids: wear all five pieces of the Wailing Caverns 'of the Fang' set (one from each boss) to turn into a serpent.", nil)
-Secret("Blessing of Kalimdor", "Collect two pieces of the Barrens rare set (Humar the Pridelord, Swiftmane, Takk the Leaper): +5% movement speed in the Barrens and Stonetalon.", "barrens")
+Secret("Blessing of Kalimdor", "Collect two pieces of the Barrens rare set (Humar the Pridelord, Swiftmane, Takk the Leaper): +5% movement speed in the Barrens and Stonetalon. The Tidal Charm (longer naga stun) also drops from these rares. Spawn spots are unconfirmed.", "barrens")
 Secret("Savory Whimsyfin Delight", "Recipe drops from random mobs (for example Great Goretusks in Redridge). Cook it and eat it for an orc ninja or pirate outfit.", "redridge")
-Secret("Riverglades black market goblin", "A goblin vendor in Riverglades who sells Gift of Galloping (15 days, +10% mounted speed, 150 gold) and caps prices on rare crafting materials.", nil)
+Secret("Riverglades black market goblin", "A goblin tent at Powderfuse Port in the Riverglades. The vendor sells Gift of Galloping (15 days, +10% mounted speed, 150 gold) and caps prices on rare crafting materials.", nil)
 Secret("The Stone Key (unsolved)", "A long unsolved trail. Burnt pages start at Thoradin's Wall and lead through the Undercity sewers, with clues in the Blasted Lands, Un'Goro and Blackrock Mountain, to a Stone Key in the Riverglades (Burnt Page, then Keystone Fragment, then Stone Key). Nobody has found the lock yet.", "hillsbrad")
 Secret("Among the Faithful", "Zephras Isle, level 5 and up. Hide behind the right wardrobe and let the priests finish talking. It is a seven-quest chain from Shen'dar to Valanaar. The reward is not listed.", "zephras", nil, nil, { lvl = 5 })
 Secret("Hidden Blade (podcast clue)", "Decode five Darnassian words from the podcast board. There is no playable route yet and the weapon's source is unknown. Tick it if Blizzard reveals more.", nil)
@@ -303,8 +305,6 @@ Prof("First Aid trainers (Zephras Isle)", "Two First Aid trainers on Zephras Isl
 Prof("Tauren Cultivation (racial)", "Grow herbs without Herbalism. Your level must equal the herb's skill requirement divided by 5; herbs above 300 need level 60. Works on Mageroyal since Nov 17. The Seed Hybridizer is back (Nov 19) with a failure chance, and Scarce Herb Seeds do not go in it.", nil, nil, nil, { fac = "H", lvl = 10 })
 Prof("Dwarf Find Treasure (racial)", "Tracks treasure chests near you.", nil, nil, nil, { fac = "A", lvl = 1 })
 Prof("Gnome Engineering specialization (racial)", "More reliable engineering devices.", nil, nil, nil, { fac = "A", lvl = 10 })
-Prof("Rogue poisons questline", "Level 20 questline that unlocks Rogue poisons.", nil, nil, nil, { class = "ROGUE", lvl = 20 })
-Prof("Mage: Comprehend Scroll", "Train it at level 6. New tiers come at skill 15, 50 and 175.", nil, nil, nil, { class = "MAGE", lvl = 6 })
 
 ---------------------------------------------------------------------------
 -- Toys and disguises: Toy Box items and transformations, with the chain that earns each one
@@ -350,8 +350,12 @@ Perk("Save the Princess: Blackrock Depths rings", "Blackrock Depths. Magni's Wil
 Perk("Skull of Impending Doom", "Starts in the Badlands (Theldurin), through Uldaman and three elites. A level 60 PvP off-hand.", "badlands", nil, nil, { lvl = 30 })
 Perk("The Legend of Stalvan", "Darkshire, Moonbrook, Goldshire, Stormwind and Eastvale. Reward: Ring of Ruin.", nil, nil, nil, { fac = "A", lvl = 22, item = "Ring of Ruin" })
 Perk("Mor'Ladim, Sven's Revenge and The Embalmer", "Duskwood graveyard chains. Archeus, Ladimore Heirloom Ring, Darkshire Shoulderguards and the Torch of Holy Flame.", "duskwood", nil, nil, { fac = "A", lvl = 24 })
-Perk("Hidden Blade (no route yet)", "A podcast clue to an unknown weapon. There is no playable route yet.", nil, nil, nil, { lvl = 1 })
 Perk("Taldramir (not playable yet)", "An official clue for Spring 2027. Not playable yet.", nil, nil, nil, { lvl = 1 })
+Perk("Campfire blueprints (Journeyman and Expert)", "Cooking recipes you get at Cooking skill 90 and 200. They are also sold on the auction house. They unlock the bigger campfires.", nil, nil, nil, { lvl = 10 })
+Perk("Blackmaw Pouch", "Drops in Blackmaw Hold. Turn it in to Ekkal in Azshara for Timbermaw Hold reputation.", "azshara", nil, nil, { lvl = 48 })
+Perk("Krol'dok Battlegear", "Krol'dok Stronghold. Five plate pieces; wearing the set turns you into an ogre.", nil, nil, nil, { lvl = 40 })
+Perk("Rare-spawn pets", "Some rare enemies drop a companion or a toy, one per rare: Stormwind canals, Felwood, Silithus and others. The full list is not confirmed.", nil, nil, nil, { lvl = 1 })
+Perk("Unsolved mysteries", "Open questions players are still chasing, such as the island south of Land's End. Nothing is confirmed.", nil, nil, nil, { lvl = 1 })
 Perk("Ruins of Lordaeron bosses", "Summon them at the glowing knight statue. Viktor comes from a ruined house fireplace. Caster gear and the Scepter of the Abandoned.", nil, nil, nil, { lvl = 15 })
 Perk("Thunder Applejack", "Alliance. Find four Shiny Red Apples and the unmarked still in Elwynn Forest.", "elwynn", nil, nil, { fac = "A", item = "Thunder Applejack" })
 Perk("Whispering Horror (XP)", "Hidden quest. A Whispering Horror drops in Tirisfal Glades; hand it in for experience.", "tirisfal", nil, nil, { lvl = 5 })
@@ -453,3 +457,30 @@ Perk("Tier 0.5 set: Darkmantle Armor (Rogue)", "Dungeon Set 2, level 58 and up. 
 Perk("Tier 0.5 set: The Five Thunders (Shaman)", "Dungeon Set 2, level 58 and up. It is a quest reward: turn in all eight Tier 0 pieces over four stages, starting with An Earnest Proposition (Deliana in Ironforge or Mokvar in Orgrimmar) and ending with Lord Valthalak in Upper Blackrock Spire. Three spec versions to choose from.", nil, nil, nil, { class = "SHAMAN", lvl = 58 })
 Perk("Tier 0.5 set: Deathmist Raiment (Warlock)", "Dungeon Set 2, level 58 and up. It is a quest reward: turn in all eight Tier 0 pieces over four stages, starting with An Earnest Proposition (Deliana in Ironforge or Mokvar in Orgrimmar) and ending with Lord Valthalak in Upper Blackrock Spire. One spec version.", nil, nil, nil, { class = "WARLOCK", lvl = 58 })
 Perk("Tier 0.5 set: Battlegear of Heroism (Warrior)", "Dungeon Set 2, level 58 and up. It is a quest reward: turn in all eight Tier 0 pieces over four stages, starting with An Earnest Proposition (Deliana in Ironforge or Mokvar in Orgrimmar) and ending with Lord Valthalak in Upper Blackrock Spire. Two spec versions to choose from.", nil, nil, nil, { class = "WARRIOR", lvl = 58 })
+
+---------------------------------------------------------------------------
+-- Tidy-up pass: toys and disguises live together, and "Gear and perks" is split into readable groups.
+-- Keys were made when each entry was added, so anything you ticked or tracked stays ticked.
+---------------------------------------------------------------------------
+do
+    local TOYS = {
+        "Alcaz Operative Disguise", "Traveler's Symbols", "Scarlet Hearthstone (reported)", "Scarlet Banner",
+        "Savory Whimsyfin Delight", "Krol'dok Battlegear", "Legacy reward: Replica Ironforge Air Rifle (toy)",
+    }
+    local UNPLAYABLE = { "Taldramir (not playable yet)" }
+    local GROUPS = {
+        ["Epic chains"] = { "In Dreams (Tirion Fordring)", "The Battle of Darrowshire", "Linken's Adventure", "The Missing Diplomat",
+            "Save the Princess: Blackrock Depths rings", "Skull of Impending Doom", "The Legend of Stalvan",
+            "Mor'Ladim, Sven's Revenge and The Embalmer", "Highway Robbery", "Bloodmaster's Ring (Horde, Riverglades)" },
+        ["Hidden finds"] = { "Thunder Applejack", "Whispering Horror (XP)", "Malignant Root", "Graverobber's Shovel and Rockslicer",
+            "The Bloody Map", "Partners in Crime", "Drunken Dwarf Tavern", "Brother Zendraas", "Ruins of Lordaeron bosses",
+            "Blackmaw Pouch", "Campfire blueprints (Journeyman and Expert)", "Rare-spawn pets", "Unsolved mysteries",
+            "Kyle's Gone Missing!", "Night Watchman's Torch", "Tidal Charm" },
+    }
+    local function find(name) for _, e in ipairs(E) do if e.name == name then return e end end end
+    for _, n in ipairs(TOYS) do local e = find(n) if e then e.cat = "toy" end end
+    for _, n in ipairs(UNPLAYABLE) do local e = find(n) if e then e.cat = "secret" end end
+    for g, list in pairs(GROUPS) do
+        for _, n in ipairs(list) do local e = find(n) if e then e.grp = g end end
+    end
+end

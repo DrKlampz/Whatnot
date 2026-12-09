@@ -15,7 +15,7 @@ local CATS = {
     { id = "secret", name = "Secrets and extras" },
     { id = "bagq", name = "Bags and storage" },
     { id = "perk", name = "Gear and perks" },
-    { id = "toy", name = "Oddities" },
+    { id = "toy", name = "Toys and disguises" },
     { id = "prof", name = "Professions and unlocks" },
     { id = "custom", name = "My own list" },
 }
@@ -119,7 +119,7 @@ local function BarsFor(pursuedOnly)
     end
     if Any("toy") then
         local total, _, done = T.Counts("toy")
-        out[#out + 1] = { label = "Oddities", done = done, have = 0, total = total, goal = total }
+        out[#out + 1] = { label = "Toys and disguises", done = done, have = 0, total = total, goal = total }
     end
     if Any("prof") then
         local total, _, done = T.Counts("prof")
@@ -356,13 +356,14 @@ end
 
 -- "Gear and perks" in guide order is grouped under little headers: general, fishing, mounts, Legacy rewards, then by class
 local PERK_CLASSES = { "Druid", "Hunter", "Mage", "Paladin", "Priest", "Rogue", "Shaman", "Warlock", "Warrior" }
-local PERK_ORDER = { "General", "Fishing", "Mounts", "Legacy rewards", "All classes" }
+local PERK_ORDER = { "General", "Epic chains", "Hidden finds", "Fishing", "Mounts", "Legacy rewards", "All classes" }
 for _, c in ipairs(PERK_CLASSES) do PERK_ORDER[#PERK_ORDER + 1] = c end
 local PERK_RANK = {}
 for i, g in ipairs(PERK_ORDER) do PERK_RANK[g] = i end
 local function PerkGroup(e)
     local n = e.name or ""
     local l = n:lower()
+    if e.grp and PERK_RANK[e.grp] then return e.grp end
     if l:find("legacy reward", 1, true) then return "Legacy rewards" end
     if l:find("fishing", 1, true) or l:find("angler", 1, true) or l:find("lure", 1, true) or l:find("pagle", 1, true) or l:find("trunk", 1, true) then return "Fishing" end
     if l:find("mount", 1, true) or l:find("riding", 1, true) or l:find("warhorse", 1, true) or l:find("charger", 1, true) or l:find("stallion", 1, true) then return "Mounts" end
@@ -399,6 +400,17 @@ local function PerkGroupsPresent()
     local out = {}
     for _, g in ipairs(PERK_ORDER) do if have[g] then out[#out + 1] = g end end
     return out
+end
+
+-- the name shown on a list row: the group header already says "Legacy rewards" or the class, so those words are dropped
+local function RowName(e)
+    local n = e.name or ""
+    n = n:gsub("^Legacy reward: ", ""):gsub("^Tier 0%.5 set: ", "T0.5 "):gsub("^Tier 0 set: ", "T0 ")
+    if e.cat == "perk" and type(e.class) == "string" then
+        for _, c in ipairs(PERK_CLASSES) do n = n:gsub("%s*%(" .. c .. "%)$", "") end
+    end
+    n = n:gsub(" %(toy%)$", "")
+    return n
 end
 
 local function RowTooltipBody(row)
@@ -527,7 +539,7 @@ local function RefreshBody()
         end
         local bars = BarsFor(false)
         local primary
-        if db.cat == "book" then primary = "Library" elseif db.cat == "bag" then primary = "Sleeping Bag" elseif db.cat == "pet" then primary = "Pets" elseif db.cat == "secret" then primary = "Secrets" elseif db.cat == "bagq" then primary = "Bags" elseif db.cat == "perk" then primary = "Gear" elseif db.cat == "toy" then primary = "Oddities" elseif db.cat == "prof" then primary = "Professions" end
+        if db.cat == "book" then primary = "Library" elseif db.cat == "bag" then primary = "Sleeping Bag" elseif db.cat == "pet" then primary = "Pets" elseif db.cat == "secret" then primary = "Secrets" elseif db.cat == "bagq" then primary = "Bags" elseif db.cat == "perk" then primary = "Gear" elseif db.cat == "toy" then primary = "Toys and disguises" elseif db.cat == "prof" then primary = "Professions" end
         local bar
         if db.cat == "all" or db.cat == "pursuing" then
             local tt, th, td = T.Counts(nil)
@@ -607,7 +619,7 @@ local function RefreshBody()
                     r.track.label:SetTextColor(1, 0.82, 0)
                 end
                 if st == 1 then r.have:SetText("in hand") elseif st >= 2 then r.have:SetText("done") else r.have:SetText("") end
-                local name = e.name
+                local name = RowName(e)
                 if st >= 2 then name = "|cff888888" .. name .. "|r" elseif st == 1 then name = "|cffffd100" .. name .. "|r" end
                 r.name:SetText(name)
                 local sub = {}
@@ -1183,7 +1195,7 @@ local function Progress()
     local gt, _, gd = T.Counts("perk")
     lines[#lines + 1] = ("Gear and perks: %d of %d"):format(gd, gt)
     local tt, _, td = T.Counts("toy")
-    lines[#lines + 1] = ("Oddities: %d of %d"):format(td, tt)
+    lines[#lines + 1] = ("Toys and disguises: %d of %d"):format(td, tt)
     local ft, _, fd = T.Counts("prof")
     lines[#lines + 1] = ("Professions and unlocks: %d of %d"):format(fd, ft)
     return lines
