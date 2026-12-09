@@ -1055,6 +1055,11 @@ function UI.RefreshTracker()
             end
             r.title:SetText(title)
             local text = t.text or ""
+            -- the tracker keeps to the short version; the hover tooltip still has the full note
+            if e.note and e.note ~= "" then
+                local a, b = text:find(e.note, 1, true)
+                if a then text = (text:sub(1, a - 1) .. text:sub(b + 1)):gsub("%s+$", "") end
+            end
             if e.cat == "bag" and ns.db.trackerSteps then
                 local ladder = {}
                 for k = 1, 20 do
@@ -1064,7 +1069,7 @@ function UI.RefreshTracker()
                     local col = ks >= 2 and "|cff55ff55" or (ks == 1 and "|cffffd100" or "|cff888888")
                     ladder[#ladder + 1] = col .. k .. "|r"
                 end
-                if #ladder > 0 then text = text .. "  |cffaaaaaaSteps:|r " .. table.concat(ladder, " ") end
+                if #ladder > 0 then text = text .. "\n|cffaaaaaaSteps:|r " .. table.concat(ladder, " ") end
             end
             r.text:SetText(text)
             local tv = T.Travel(e, t)
@@ -1074,7 +1079,7 @@ function UI.RefreshTracker()
             -- the row is as tall as its text, so nothing is cut off or runs into the next row
             local th = (r.text:GetText() or "") ~= "" and r.text:GetStringHeight() or 0
             local vh = (r.travel:GetText() or "") ~= "" and r.travel:GetStringHeight() or 0
-            local rh = 6 + 16 + 2 + th + (vh > 0 and (vh + 3) or 0) + 8
+            local rh = 6 + 16 + 3 + th + (vh > 0 and (vh + 5) or 0) + 10
             r:SetHeight(math.max(rh, 38))
             y = y - r:GetHeight()
             r:Show()
