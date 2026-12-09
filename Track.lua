@@ -527,8 +527,14 @@ function T.Pursuits()
     local out = {}
     local pm, px, py = T.PlayerPos()
     local _, _, curStep = T.ChainInfo()
+    -- tracking any step of the sleeping-bag chain tracks the whole chain, so the tracker follows you from step to step
+    local chainOn = false
+    for i = 1, 20 do
+        if not byKey["bag:" .. i] then break end
+        if T.Pursued("bag:" .. i) then chainOn = true break end
+    end
     for _, key in ipairs(keyOrder) do
-        if T.Pursued(key) and T.State(key) < 2 then
+        if (T.Pursued(key) or (chainOn and key == curStep)) and T.State(key) < 2 then
             local e = T.Best(key, pm, px, py)
             if e and LevelOK(e) then
                 if e.cat ~= "bag" or key == curStep then out[#out + 1] = e end

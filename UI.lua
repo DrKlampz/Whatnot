@@ -1134,6 +1134,13 @@ end)
 ns.AddHook("changed", function(key, old, new, why)
     local e = T.Entry(key)
     if not e then return end
+    -- a chain step moved on: the tracker and the arrow switch to the next step by themselves
+    if e.cat == "bag" and new >= 1 then
+        local _, _, cur = T.ChainInfo()
+        local nx = cur and (T.Best(cur, T.PlayerPos()) or T.Entry(cur))
+        if nx and T.manualKey and T.manualKey:match("^bag:") then T.manualKey = nil end
+        if nx and ns.db.waypoint ~= "none" then pcall(T.SetWaypoint, nx, true) end
+    end
     if UI.RefreshAll then UI.RefreshAll() end
     if new == 2 and why ~= "manual" and why ~= "history" and ns.db.noticePickup and (T.Pursued(key) or e.cat == "bag") then
         ns.Print(("done: |cff55ff55%s|r"):format(e.name))
