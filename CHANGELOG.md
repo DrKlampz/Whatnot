@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.4.10
+
+- New: more hidden quests and unlocks: Highway Robbery, Cloak of the Divine Storm, the Rogue secret quests, and the classic epic chains (In Dreams, Darrowshire, Linken's Adventure, The Missing Diplomat, the Blackrock Depths rings, Skull of Impending Doom, Stalvan, and the Duskwood graveyard chains), plus the two unplayable clues, Hidden Blade and Taldramir
+
 ## v0.4.9
 
 - New: a Professions and unlocks list: camp objects and the faction camps, Waylaid Crates and the Favor vendor, skill 300 certifications, Legacy perks, trainers, racials, the Rogue poisons questline and the Mage Comprehend Scroll
