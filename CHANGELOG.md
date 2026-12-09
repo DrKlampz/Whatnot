@@ -4,6 +4,8 @@
 
 - New: Whatnot now tells you when a book, pet, toy or other collectable you do not have yet is close by, with a chat line, a message in the middle of the screen and the sound, so you can grab it while you are there. It warns once per thing and again only after you have walked away and come back.
 - New: under Options and looks > Notices you can choose what it warns about (everything, books, pets and toys, only what you track), how close counts (40 to 350 yards), turn the screen message off, or have it point the waypoint at the thing
+- New: Riding you missed (paladins and warlocks can get Journeyman Riding free from Danitha Morr, Lord Grayson Shadowbreaker, Zevrost or Ursula Deline; Apprentice Riding now comes with the class mount; Skyborne riding discount) and Craftsman's Writs, from the Dec 8 hotfixes
+- Changed: the class mount entries name the epic mount quests the patch notes mention
 
 ## v0.4.11
 
