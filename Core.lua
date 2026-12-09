@@ -51,6 +51,11 @@ ns.DEFAULTS = {
     noticePickup = true,       -- chat line when a tracked thing is picked up or finished
     noticeZone = true,         -- chat line when you enter a zone that has pursued things
     noticeSound = true,        -- small sound when a step is finished
+    nearby = true,             -- warn when something I have not got is close by
+    nearbyRange = 80,          -- yards
+    nearbyWhat = "all",        -- all, tracked, books, found
+    nearbyScreen = true,       -- also show it in the middle of the screen
+    nearbyWaypoint = false,    -- point the waypoint at it
     noticeLibrarian = true,    -- remind me about books in my bags at the librarian
     pos = nil,
     minimap = { show = true, angle = 150 },

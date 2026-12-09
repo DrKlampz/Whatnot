@@ -1042,4 +1042,61 @@ ev:SetScript("OnEvent", function(_, event, a1, a2)
     end
 end)
 
+
+---------------------------------------------------------------------------
+-- Nearby: a notice when something you have not got yet is close by
+---------------------------------------------------------------------------
+local nearSeen = {}   -- entry -> true while you stay near it; cleared once you walk away
+local function NearScan()
+    local db = ns.db
+    if not (db and db.nearby) then return end
+    if T.ViewingOther() then return end
+    if (UnitOnTaxi and UnitOnTaxi("player")) or (UnitIsDeadOrGhost and UnitIsDeadOrGhost("player")) then return end
+    local pm, px, py = T.PlayerPos()
+    if not pm then return end
+    local range = tonumber(db.nearbyRange) or 80
+    local what = db.nearbyWhat or "all"
+    local found, fd
+    for _, e in ipairs(all) do
+        if e.map == pm and e.x and e.cat ~= "bag" and FactionOK(e) and LevelOK(e) and T.State(e.key) == 0 then
+            local want = true
+            if what == "tracked" then want = T.Pursued(e.key)
+            elseif what == "books" then want = e.cat == "book"
+            elseif what == "found" then want = e.cat == "book" or e.cat == "pet" or e.cat == "toy" end
+            if want then
+                local dx, dy = T.Offset(e.map, e.x, e.y, pm, px, py)
+                if dx then
+                    local d = math.sqrt(dx * dx + dy * dy)
+                    if d <= range then
+                        if not nearSeen[e] and (not fd or d < fd) then found, fd = e, d end
+                    elseif d > range * 1.6 then
+                        nearSeen[e] = nil
+                    end
+                end
+            end
+        end
+    end
+    if not found then return end
+    nearSeen[found] = true
+    local e = found
+    local kind = ({ book = "book", pet = "pet", toy = "toy", secret = "secret", perk = "reward", prof = "unlock" })[e.cat] or "find"
+    local place = e.place and (": " .. e.place) or ""
+    ns.Print(("|cffffd100%s|r is close by (%d yards), a %s you do not have yet%s"):format(e.name, math.floor(fd + 0.5), kind, place))
+    if db.nearbyScreen ~= false and UIErrorsFrame and UIErrorsFrame.AddMessage then
+        pcall(UIErrorsFrame.AddMessage, UIErrorsFrame, ("Whatnot: %s is close by"):format(e.name), 1, 0.82, 0.1, 1, 4)
+    end
+    if db.noticeSound then pcall(function() PlaySound((SOUNDKIT and SOUNDKIT.IG_QUEST_LIST_COMPLETE) or 878) end) end
+    if db.nearbyWaypoint then pcall(T.SetWaypoint, e, true) end
+end
+
+local nearTicker
+function T.StartNearby()
+    if nearTicker or not (C_Timer and C_Timer.NewTicker) then return end
+    nearTicker = C_Timer.NewTicker(2, function()
+        local ok, err = pcall(NearScan)
+        if not ok and not T.nearErr then T.nearErr = true ns.Print("nearby check failed: " .. tostring(err):sub(1, 200)) end
+    end)
+end
+ns.AddHook("login", T.StartNearby)
+
 ns.AddHook("login", T.Rebuild)

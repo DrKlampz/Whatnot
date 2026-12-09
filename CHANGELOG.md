@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.0
+
+- New: Whatnot now tells you when a book, pet, toy or other collectable you do not have yet is close by, with a chat line, a message in the middle of the screen and the sound, so you can grab it while you are there. It warns once per thing and again only after you have walked away and come back.
+- New: under Options and looks > Notices you can choose what it warns about (everything, books, pets and toys, only what you track), how close counts (40 to 350 yards), turn the screen message off, or have it point the waypoint at the thing
+
 ## v0.4.11
 
 - Changed: "Oddities" is now "Toys and disguises" and holds the toys and disguises (Alcaz disguise, Traveler's Symbols, Scarlet Hearthstone and Banner, Whimsyfin Delight, Krol'dok Battlegear, the Ironforge Air Rifle) so it is no longer empty for Horde

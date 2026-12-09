@@ -61,6 +61,11 @@ local function Options()
             L.Kon("Chat line when I enter a zone with things I pursue", db, "noticeZone"),
             L.Kon("Small sound when a step is finished", db, "noticeSound"),
             L.Kon("Remind me about books in my bags when I meet a librarian", db, "noticeLibrarian"),
+            L.Kon("Tell me when a book or collectable I do not have is close by", db, "nearby"),
+            L.Choice("Warn about", db, "nearbyWhat", { { "all", "Everything I have not got" }, { "found", "Books, pets and toys" }, { "books", "Books only" }, { "tracked", "Only what I track" } }),
+            L.Choice("Warn me within", db, "nearbyRange", { { 40, "40 yards" }, { 80, "80 yards" }, { 120, "120 yards" }, { 200, "200 yards" }, { 350, "350 yards" } }),
+            L.Kon("Also show it in the middle of the screen", db, "nearbyScreen"),
+            L.Koff("Point the waypoint at it when it is close", db, "nearbyWaypoint"),
             L.Note("Books and items are noticed in your bags, quest steps from your quest log, pets from your companion list. Anything can also be ticked by hand."),
         } },
     } }
