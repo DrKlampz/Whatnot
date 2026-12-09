@@ -938,7 +938,7 @@ local TMAX = 10
 
 local function BuildTracker()
     TR = CreateFrame("Frame", "WhatnotTracker", UIParent, "BackdropTemplate")
-    TR:SetSize(310, 120)
+    TR:SetSize(360, 120)
     TR:SetFrameStrata("HIGH")
     TR:SetClampedToScreen(true)
     TR:EnableMouse(true)
@@ -973,15 +973,15 @@ local function BuildTracker()
         r.glow:SetTexture("Interface\\Buttons\\UI-ActionButton-Border") r.glow:SetBlendMode("ADD")
         r.glow:SetPoint("CENTER", r.icon, "CENTER") r.glow:SetSize(48, 48)
         r.title = r:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-        r.title:SetPoint("TOPLEFT", r.icon, "TOPRIGHT", 6, 0) r.title:SetJustifyH("LEFT") r.title:SetWidth(190)
+        r.title:SetPoint("TOPLEFT", r.icon, "TOPRIGHT", 6, 0) r.title:SetJustifyH("LEFT") r.title:SetWidth(235)
         r.dist = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
         r.dist:SetPoint("TOPRIGHT", 0, -2) r.dist:SetJustifyH("RIGHT")
         r.text = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-        r.text:SetPoint("TOPLEFT", r.title, "BOTTOMLEFT", 0, -1) r.text:SetWidth(262) r.text:SetJustifyH("LEFT") r.text:SetJustifyV("TOP")
-        r.text:SetHeight(34) r.text:SetTextColor(0.85, 0.85, 0.88)
+        r.text:SetPoint("TOPLEFT", r.title, "BOTTOMLEFT", 0, -1) r.text:SetWidth(312) r.text:SetJustifyH("LEFT") r.text:SetJustifyV("TOP")
+        r.text:SetTextColor(0.85, 0.85, 0.88)
         r.travel = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-        r.travel:SetPoint("TOPLEFT", r.text, "BOTTOMLEFT", 0, -1) r.travel:SetWidth(262) r.travel:SetJustifyH("LEFT") r.travel:SetJustifyV("TOP")
-        r.travel:SetHeight(24) r.travel:SetTextColor(0.5, 0.85, 1)
+        r.travel:SetPoint("TOPLEFT", r.text, "BOTTOMLEFT", 0, -1) r.travel:SetWidth(312) r.travel:SetJustifyH("LEFT") r.travel:SetJustifyV("TOP")
+        r.travel:SetTextColor(0.5, 0.85, 1)
         r:SetScript("OnClick", function(self, btn)
             local e = self.entry
             if not e then return end
@@ -1043,7 +1043,6 @@ function UI.RefreshTracker()
             r:ClearAllPoints()
             r:SetPoint("TOPLEFT", TR, "TOPLEFT", 8, y)
             r:SetPoint("TOPRIGHT", TR, "TOPRIGHT", -8, y)
-            y = y - TROWH
             local t = T.Target(e)
             r.icon:SetTexture(P.ICONS[e.cat] or P.ICONS.custom)
             r.glow:SetShown(e.key == activeKey)
@@ -1065,13 +1064,19 @@ function UI.RefreshTracker()
                     local col = ks >= 2 and "|cff55ff55" or (ks == 1 and "|cffffd100" or "|cff888888")
                     ladder[#ladder + 1] = col .. k .. "|r"
                 end
-                if #ladder > 0 then text = text .. "  |cffaaaaaaSteps (green done, yellow accepted):|r " .. table.concat(ladder, " ") end
+                if #ladder > 0 then text = text .. "  |cffaaaaaaSteps:|r " .. table.concat(ladder, " ") end
             end
             r.text:SetText(text)
             local tv = T.Travel(e, t)
             r.travel:SetText(tv or "")
             local d = ns.db.trackerDistance and T.Distance(e, L.pm, L.px, L.py)
             if d then r.dist:SetText(Dist(d)) elseif t.map and L.pm and t.map ~= L.pm then r.dist:SetText("|cff888888other zone|r") else r.dist:SetText("") end
+            -- the row is as tall as its text, so nothing is cut off or runs into the next row
+            local th = (r.text:GetText() or "") ~= "" and r.text:GetStringHeight() or 0
+            local vh = (r.travel:GetText() or "") ~= "" and r.travel:GetStringHeight() or 0
+            local rh = 6 + 16 + 2 + th + (vh > 0 and (vh + 3) or 0) + 8
+            r:SetHeight(math.max(rh, 38))
+            y = y - r:GetHeight()
             r:Show()
         else
             r.entry = nil
@@ -1085,9 +1090,9 @@ function UI.RefreshTracker()
         local data = bars[i]
         if data then
             b:ClearAllPoints()
-            b:SetPoint("TOPLEFT", TR, "TOPLEFT", 8, y - 2)
-            b:SetPoint("TOPRIGHT", TR, "TOPRIGHT", -8, y - 2)
-            y = y - 18
+            b:SetPoint("TOPLEFT", TR, "TOPLEFT", 8, y - 4)
+            b:SetPoint("TOPRIGHT", TR, "TOPRIGHT", -8, y - 4)
+            y = y - 22
             SetBar(b, data.label, data.done, data.have, data.total, data.goal)
             b:Show()
         else
