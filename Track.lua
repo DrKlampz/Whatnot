@@ -484,15 +484,16 @@ function T.List()
     end
     local idx = {}
     for i, e in ipairs(out) do idx[e] = i end
-    if db.sort == "level" then
+    local sortBy = (cat == "bag") and "list" or db.sort
+    if sortBy == "level" then
         table.sort(out, function(a, b) if (a.lvl or 0) ~= (b.lvl or 0) then return (a.lvl or 0) < (b.lvl or 0) end return idx[a] < idx[b] end)
-    elseif db.sort == "zone" then
+    elseif sortBy == "zone" then
         table.sort(out, function(a, b)
             local am, bm = ZoneMatches(a, pm) and 0 or 1, ZoneMatches(b, pm) and 0 or 1
             if am ~= bm then return am < bm end
             return idx[a] < idx[b]
         end)
-    elseif db.sort == "distance" then
+    elseif sortBy == "distance" then
         local d = {}
         for _, e in ipairs(out) do d[e] = T.Distance(e, pm, px, py) or 1e9 end
         table.sort(out, function(a, b) if d[a] ~= d[b] then return d[a] < d[b] end return idx[a] < idx[b] end)

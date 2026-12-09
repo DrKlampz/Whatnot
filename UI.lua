@@ -207,6 +207,7 @@ local function MakeDropdown(label, y, getChoices, onPick, width)
     else
         local lbl = W:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
         lbl:SetPoint("TOPLEFT", 12, y - 4) lbl:SetText(label)
+        btn.label = lbl
         btn:SetPoint("TOPLEFT", 52, y) btn:SetPoint("TOPRIGHT", -12, y)
     end
     btn:SetText("")
@@ -264,7 +265,7 @@ local function MakeDropdown(label, y, getChoices, onPick, width)
         menu:Show()
         openMenu = menu
     end)
-    return { SetText = function(_, s) btn:SetText(s) end, frame = btn }
+    return { SetText = function(_, s) btn:SetText(s) end, frame = btn, SetShown = function(_, on) if on then btn:Show() if btn.label then btn.label:Show() end else btn:Hide() if btn.label then btn.label:Hide() end end end }
 end
 
 local CAT_WORD = { book = "Library book", bag = "Cozy Sleeping Bag step", pet = "Companion pet", secret = "Secret or extra", bagq = "Bag or storage", perk = "Gear or perk", toy = "Oddity step", custom = "My own list" }
@@ -513,6 +514,12 @@ local function RefreshBody()
         end
         W.cat:SetText(CatName(db.cat))
         for _, s in ipairs(SORTS) do if s[1] == db.sort then W.sort:SetText(s[2]) end end
+        -- a chain is always in guide order, so it needs no sort button
+        if db.cat == "bag" then
+            W.sort:SetShown(false)
+        else
+            W.sort:SetShown(true)
+        end
         local bars = BarsFor(false)
         local primary
         if db.cat == "book" then primary = "Library" elseif db.cat == "bag" then primary = "Sleeping Bag" elseif db.cat == "pet" then primary = "Pets" elseif db.cat == "secret" then primary = "Secrets" elseif db.cat == "bagq" then primary = "Bags" elseif db.cat == "perk" then primary = "Gear" elseif db.cat == "toy" then primary = "Oddities" end
