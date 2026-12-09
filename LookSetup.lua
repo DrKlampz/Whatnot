@@ -75,7 +75,6 @@ ns.WinLook.Setup({
     options = Options,
     title = "Whatnot",
     slash = "whatnotlook",
-    syncDefault = false,
     media = "Interface\\AddOns\\Whatnot\\Media\\",
     db = function() return WhatnotDB end,
     windows = {
