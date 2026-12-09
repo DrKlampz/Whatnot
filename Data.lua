@@ -30,6 +30,7 @@ ns.CATS = {
     { id = "bagq",   name = "Bags and storage" },
     { id = "perk",   name = "Gear and perks" },
     { id = "toy",    name = "Oddities" },
+    { id = "prof",   name = "Professions and unlocks" },
     { id = "custom", name = "My own list" },
 }
 
@@ -265,6 +266,35 @@ BagQ(nil, "Darkmoon Storage Box", 14, nil, nil, 30, "Bought at the Darkmoon Fair
 BagQ("riverglades", "Matriarch Quiver", 14, "A Hunter's Quiver", nil, 40, "A quiver, so it is for hunters.", nil, nil, { class = "HUNTER", npc = 2850 })
 BagQ(nil, "Onyxia Hide Backpack", 18, nil, nil, 60, "Drops from Onyxia.")
 BagQ(nil, "Wayfarer's Knapsack", 16, nil, nil, 55, "Drops from Ribbly Screwspigot in Blackrock Depths. Unique.")
+
+---------------------------------------------------------------------------
+-- Professions and unlocks (the new Forever profession systems; details from player guides, so a little can be off)
+---------------------------------------------------------------------------
+local function Prof(name, note, zone, x, y, extra)
+    local t = { cat = "prof", name = name, note = note, zone = zone, x = x, y = y }
+    if extra then for k, v in pairs(extra) do t[k] = v end end
+    add(t)
+end
+Prof("Your first camp object", "Each profession has three camp objects. The first one comes from a trainer or camp NPC at skill 20.", nil, nil, nil, { lvl = 5 })
+Prof("Advanced camp objects (blueprints)", "The later camp objects drop as Blueprint recipes from dungeon bosses. Which bosses is not confirmed yet.", nil, nil, nil, { lvl = 20 })
+Prof("Alliance profession camp (Three Corners)", "The Azeroth Commerce Authority camp at Three Corners in Redridge Mountains, between Elwynn Forest and Lakeshire.", "redridge", nil, nil, { fac = "A", lvl = 10 })
+Prof("Horde profession camp (Barrens)", "The Durotar Supply and Logistics camp in The Barrens, just outside Crossroads.", "barrens", nil, nil, { fac = "H", lvl = 10 })
+Prof("Cooking: upgraded campfires", "A Basic Campfire holds 3 camp objects. Learn the upgraded campfires that hold 5 and 10.", nil, nil, nil, { lvl = 10 })
+Prof("Alchemy Lab", "Alchemy places an Alchemy Lab as its camp object.", nil, nil, nil, { lvl = 10 })
+Prof("Leatherworking Tanning Rack", "Leatherworking places a Tanning Rack. The advanced recipes need it.", nil, nil, nil, { lvl = 10 })
+Prof("Waylaid Crates (Merchant's Favor)", "Hand in the materials a crate asks for to earn Merchant's Favor. The Journeyman Herbs crate wants 10 each of Stranglekelp, Bruiseweed, Wild Steelbloom, Grave Moss and Kingsblood.", nil, nil, nil, { lvl = 20 })
+Prof("Favor vendor rewards", "Recipes cost 30 Favor at skill 25 up to 360 at skill 300. Packmule Treat 1,500 Favor. Reins of the Pack Kodo 6,000 Favor. A tabard at Exalted.", nil, nil, nil, { lvl = 20, item = { "Packmule Treat", "Reins of the Pack Kodo" } })
+Prof("Skill 300 certifications", "At skill 300, 1,000 Favor each, for Tailoring, Blacksmithing, Enchanting, Alchemy, Leatherworking and Engineering. Each gives a title.", nil, nil, nil, { lvl = 40 })
+Prof("Legacy: Bountiful Harvest", "Legacy professions tree. More Scarce materials from Mining, Herbalism and Skinning.", nil, nil, nil, { lvl = 10 })
+Prof("Legacy: Master Chef", "Legacy professions tree. Cooking can give extra results.", nil, nil, nil, { lvl = 10 })
+Prof("Skinning trainer", "Helene Peltskinner in Elwynn Forest.", "elwynn", nil, nil, { lvl = 5 })
+Prof("Herbalism trainers (Zephras Isle)", "Herbalism trainers are on Zephras Isle. You learn the Incense Candle at skill 20.", "zephras", nil, nil, { lvl = 5 })
+Prof("First Aid trainers (Zephras Isle)", "Two First Aid trainers on Zephras Isle. Healing potions now come from First Aid. Train at 50, buy the book at 125, finish Triage at 225.", "zephras", nil, nil, { lvl = 5 })
+Prof("Tauren Cultivation (racial)", "Grow herbs without Herbalism. Your level must equal the herb's skill requirement divided by 5; herbs above 300 need level 60.", nil, nil, nil, { fac = "H", lvl = 10 })
+Prof("Dwarf Find Treasure (racial)", "Tracks treasure chests near you.", nil, nil, nil, { fac = "A", lvl = 1 })
+Prof("Gnome Engineering specialization (racial)", "More reliable engineering devices.", nil, nil, nil, { fac = "A", lvl = 10 })
+Prof("Rogue poisons questline", "Level 20 questline that unlocks Rogue poisons.", nil, nil, nil, { class = "ROGUE", lvl = 20 })
+Prof("Mage: Comprehend Scroll", "Train it at level 6. New tiers come at skill 15, 50 and 175.", nil, nil, nil, { class = "MAGE", lvl = 6 })
 
 ---------------------------------------------------------------------------
 -- Toys and disguises: Toy Box items and transformations, with the chain that earns each one

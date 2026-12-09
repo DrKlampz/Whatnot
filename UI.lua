@@ -16,6 +16,7 @@ local CATS = {
     { id = "bagq", name = "Bags and storage" },
     { id = "perk", name = "Gear and perks" },
     { id = "toy", name = "Oddities" },
+    { id = "prof", name = "Professions and unlocks" },
     { id = "custom", name = "My own list" },
 }
 UI.CATS = CATS
@@ -119,6 +120,10 @@ local function BarsFor(pursuedOnly)
     if Any("toy") then
         local total, _, done = T.Counts("toy")
         out[#out + 1] = { label = "Oddities", done = done, have = 0, total = total, goal = total }
+    end
+    if Any("prof") then
+        local total, _, done = T.Counts("prof")
+        out[#out + 1] = { label = "Professions", done = done, have = 0, total = total, goal = total }
     end
     return out
 end
@@ -522,7 +527,7 @@ local function RefreshBody()
         end
         local bars = BarsFor(false)
         local primary
-        if db.cat == "book" then primary = "Library" elseif db.cat == "bag" then primary = "Sleeping Bag" elseif db.cat == "pet" then primary = "Pets" elseif db.cat == "secret" then primary = "Secrets" elseif db.cat == "bagq" then primary = "Bags" elseif db.cat == "perk" then primary = "Gear" elseif db.cat == "toy" then primary = "Oddities" end
+        if db.cat == "book" then primary = "Library" elseif db.cat == "bag" then primary = "Sleeping Bag" elseif db.cat == "pet" then primary = "Pets" elseif db.cat == "secret" then primary = "Secrets" elseif db.cat == "bagq" then primary = "Bags" elseif db.cat == "perk" then primary = "Gear" elseif db.cat == "toy" then primary = "Oddities" elseif db.cat == "prof" then primary = "Professions" end
         local bar
         if db.cat == "all" or db.cat == "pursuing" then
             local tt, th, td = T.Counts(nil)
@@ -1162,6 +1167,8 @@ local function Progress()
     lines[#lines + 1] = ("Gear and perks: %d of %d"):format(gd, gt)
     local tt, _, td = T.Counts("toy")
     lines[#lines + 1] = ("Oddities: %d of %d"):format(td, tt)
+    local ft, _, fd = T.Counts("prof")
+    lines[#lines + 1] = ("Professions and unlocks: %d of %d"):format(fd, ft)
     return lines
 end
 
@@ -1300,7 +1307,7 @@ SlashCmdList["WHATNOT"] = function(msg)
         ns.Print("stopped tracking everything.")
     elseif cmd == "pursue" then
         local want = rest:lower()
-        local map = { book = "book", books = "book", bag = "bag", sleeping = "bag", pet = "pet", pets = "pet", secret = "secret", secrets = "secret", bags = "bagq", storage = "bagq", gear = "perk", perks = "perk", toys = "toy", toy = "toy", disguises = "toy", oddities = "toy", oddity = "toy", novelties = "toy", masquerade = "toy" }
+        local map = { book = "book", books = "book", bag = "bag", sleeping = "bag", pet = "pet", pets = "pet", secret = "secret", secrets = "secret", bags = "bagq", storage = "bagq", gear = "perk", perks = "perk", toys = "toy", toy = "toy", disguises = "toy", oddities = "toy", oddity = "toy", novelties = "toy", masquerade = "toy", prof = "prof", profession = "prof", professions = "prof", unlocks = "prof" }
         local cat = map[want]
         if want ~= "all" and not cat then Help() return end
         local n = 0

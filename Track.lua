@@ -198,7 +198,7 @@ function T.CycleState(key)
     local nxt = s + 1
     if nxt > 2 then nxt = 0 end
     -- things with no "have" stage go straight to done
-    if e and (e.cat == "pet" or e.cat == "secret" or e.cat == "custom" or e.cat == "perk" or e.cat == "toy") and nxt == 1 then nxt = 2 end
+    if e and (e.cat == "pet" or e.cat == "secret" or e.cat == "custom" or e.cat == "perk" or e.cat == "toy" or e.cat == "prof") and nxt == 1 then nxt = 2 end
     T.SetState(key, nxt, "manual")
 end
 
@@ -413,6 +413,10 @@ function T.Target(e)
             text = ("%s: %s"):format(Where(e), e.place or "")
         end
         if e.note and ns.db.showHints then text = text .. " " .. e.note end
+        -- the Loch Modan dam is guarded by level 30 elites: warn anyone under that
+        if e.zone == "lochmodan" and (UnitLevel("player") or 60) < 30 then
+            text = "|cffff5050Warning: level 30 guards here, you are level " .. UnitLevel("player") .. ".|r " .. text
+        end
         return { map = e.map, x = e.x, y = e.y, zone = e.zoneName, text = text, kind = "step", step = n, steps = total }
     else
         local text = e.note or e.name
@@ -715,7 +719,7 @@ end
 
 local function QuestStarted(title)
     for _, e in ipairs(questIndex[qkey(title)] or {}) do
-        if e.cat == "bag" or e.cat == "secret" or e.cat == "bagq" or e.cat == "perk" or e.cat == "toy" then T.Raise(e.key, 1, "quest") end
+        if e.cat == "bag" or e.cat == "secret" or e.cat == "bagq" or e.cat == "perk" or e.cat == "toy" or e.cat == "prof" then T.Raise(e.key, 1, "quest") end
     end
 end
 local function QuestDone(title)
