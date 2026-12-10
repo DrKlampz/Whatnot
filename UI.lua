@@ -683,6 +683,57 @@ local function ReadOnly()
     return true
 end
 
+-- all of my characters side by side: what each has done of each kind of thing
+local AF
+local ALT_COLS = { { "book", "Books" }, { "pet", "Pets" }, { "secret", "Secrets" }, { "bag", "Bag" }, { nil, "All" } }
+function UI.ToggleAlts()
+    if not AF then
+        AF = CreateFrame("Frame", "WhatnotAltsFrame", UIParent, "BackdropTemplate")
+        AF:SetFrameStrata("DIALOG") AF:SetToplevel(true) AF:SetClampedToScreen(true) AF:EnableMouse(true) AF:SetMovable(true)
+        AF:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })
+        AF:SetBackdropColor(0.06, 0.06, 0.08, 0.96) AF:SetBackdropBorderColor(0.4, 0.87, 1, 0.8)
+        AF:RegisterForDrag("LeftButton") AF:SetScript("OnDragStart", AF.StartMoving) AF:SetScript("OnDragStop", AF.StopMovingOrSizing)
+        tinsert(UISpecialFrames, "WhatnotAltsFrame")
+        local t = AF:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge") t:SetPoint("TOPLEFT", 12, -10) t:SetText("My characters")
+        local x = CreateFrame("Button", nil, AF, "UIPanelCloseButton") x:SetPoint("TOPRIGHT", 2, 2)
+        AF.rows = {}
+    end
+    if AF:IsShown() then AF:Hide() return end
+    local keys, me = {}, T.Me()
+    for k in pairs(ns.db.chars) do keys[#keys + 1] = k end
+    table.sort(keys, function(a, b) if a == me then return true elseif b == me then return false end return a:lower() < b:lower() end)
+    local hdr = AF.hdr
+    if not hdr then
+        hdr = {}
+        for i, c in ipairs(ALT_COLS) do
+            local fs = AF:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall") fs:SetPoint("TOPLEFT", 150 + (i - 1) * 62, -36) fs:SetText(c[2]) hdr[i] = fs
+        end
+        AF.hdr = hdr
+    end
+    for i, k in ipairs(keys) do
+        local r = AF.rows[i]
+        if not r then
+            r = { name = AF:CreateFontString(nil, "OVERLAY", "GameFontHighlight"), cols = {} }
+            r.name:SetPoint("TOPLEFT", 12, -36 - i * 20)
+            for j = 1, #ALT_COLS do r.cols[j] = AF:CreateFontString(nil, "OVERLAY", "GameFontHighlight") r.cols[j]:SetPoint("TOPLEFT", 150 + (j - 1) * 62, -36 - i * 20) end
+            AF.rows[i] = r
+        end
+        local c = ns.db.chars[k]
+        local col = c.faction == "H" and "|cffff6060" or (c.faction == "A" and "|cff60a8ff" or "|cffffffff")
+        r.name:SetText(col .. k:gsub("%-.*$", "") .. "|r" .. ((c.level and c.level > 0) and ("  |cff9a9a9a" .. c.level .. "|r") or ""))
+        for j, cc in ipairs(ALT_COLS) do
+            local total, _, done = T.CharCounts(k, cc[1])
+            r.cols[j]:SetText(total > 0 and (done .. "/" .. total) or "-")
+            r.cols[j]:SetTextColor(done >= total and total > 0 and 0.3 or 1, done >= total and total > 0 and 0.9 or 1, done >= total and total > 0 and 0.4 or 1)
+        end
+        r.name:Show() for j = 1, #ALT_COLS do r.cols[j]:Show() end
+    end
+    for i = #keys + 1, #AF.rows do AF.rows[i].name:Hide() for j = 1, #ALT_COLS do AF.rows[i].cols[j]:Hide() end end
+    AF:SetSize(150 + #ALT_COLS * 62 + 20, 48 + (#keys + 1) * 20)
+    AF:ClearAllPoints() AF:SetPoint("TOPLEFT", W, "TOPRIGHT", 6, 0)
+    AF:Show()
+end
+
 local function BuildWindow()
     W = CreateFrame("Frame", "WhatnotFrame", UIParent, "BackdropTemplate")
     W:SetSize(520, 480)
@@ -714,6 +765,19 @@ local function BuildWindow()
     local close = CreateFrame("Button", nil, W, "UIPanelCloseButton")
     close:SetPoint("TOPRIGHT", 2, 2)
 
+    W.closest = Btn(W, "Closest to me", 110, function()
+        if ReadOnly() then return end
+        local e, d = T.Closest()
+        if not e then ns.Print("nothing nearby that you still need, or your position is not known here.") return end
+        T.manualKey = e.key
+        if not T.Pursued(e.key) then T.SetPursued(e.key, true) end
+        T.SetWaypoint(e)
+        ns.Print(("closest: %s%s. Now tracking it and pointing the waypoint at it."):format(e.name or e.key, d and (" (" .. Dist(d) .. ")") or ""))
+        UI.Refresh()
+    end)
+    W.closest:SetPoint("TOPLEFT", 96, -8)
+    W.altsBtn = Btn(W, "My alts", 62, function() UI.ToggleAlts() end)
+    W.altsBtn:SetPoint("LEFT", W.closest, "RIGHT", 4, 0)
     W.who = MakeDropdown("", -8, function()
         local out, me = {}, T.Me()
         local keys = {}
@@ -726,7 +790,7 @@ local function BuildWindow()
         for _, k in ipairs(keys) do
             local c = ns.db.chars[k]
             local col = c.faction == "H" and "|cffff6060" or (c.faction == "A" and "|cff60a8ff" or "|cffffffff")
-            out[#out + 1] = { id = k, label = col .. k:gsub("%-.*$", "") .. "|r" .. (k == me and "  (you)" or "") .. ((c.level and c.level > 0) and ("  " .. c.level) or ""), current = (k == cur) }
+            out[#out + 1] = { id = k, label = col .. k:gsub("%-.*$", "") .. "|r" .. (k == me and "  (you)" or "") .. ((c.level and c.level > 0) and ("  " .. c.level) or "") .. (function() local tt, _, dd = T.CharCounts(k) return tt > 0 and ("  |cff9a9a9a" .. dd .. "/" .. tt .. "|r") or "" end)(), current = (k == cur) }
         end
         return out
     end, function(id) ns.db.viewChar = (id ~= T.Me()) and id or nil W.offset = 0 UI.Refresh() end, 200)

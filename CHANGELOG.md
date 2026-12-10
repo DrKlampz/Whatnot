@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.1
+
+- New: a "Closest to me" button in the window. It finds the nearest thing you still need, whether or not you were tracking it, starts tracking it and points the waypoint at it.
+- New: a "My alts" button that opens all your characters side by side with how many books, pets, secrets and bag steps each has done. The character list at the top also shows each one's total progress.
+
 ## v0.5.0
 
 - New: Whatnot now tells you when a book, pet, toy or other collectable you do not have yet is close by, with a chat line, a message in the middle of the screen and the sound, so you can grab it while you are there. It warns once per thing and again only after you have walked away and come back.

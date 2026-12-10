@@ -446,6 +446,33 @@ function T.Counts(cat)
     return total, have, done
 end
 
+-- the nearest thing I have not finished, whether or not I am tracking it (starts tracking it and points the waypoint at it)
+function T.Closest()
+    local pm, px, py = T.PlayerPos()
+    local _, _, curStep = T.ChainInfo()
+    local best, bd
+    for _, key in ipairs(keyOrder) do
+        if T.State(key) < 2 then
+            local e = T.Best(key, pm, px, py)
+            if e and LevelOK(e) and (e.cat ~= "bag" or key == curStep) then
+                local d = T.Distance(e, pm, px, py)
+                if d and (not bd or d < bd) then best, bd = e, d end
+            end
+        end
+    end
+    return best, bd
+end
+
+-- counts for another character without changing which one you are viewing: total, in hand, done
+function T.CharCounts(k, cat)
+    local keep = T.viewKey
+    T.viewKey = (k ~= T.Me()) and k or nil
+    local ok, total, have, done = pcall(T.Counts, cat)
+    T.viewKey = keep
+    if not ok then return 0, 0, 0 end
+    return total, have, done
+end
+
 -- the next library reward: { books, lvl, quest, rewards, done, have, need }
 function T.Milestone()
     local _, have, done = T.Counts("book")
