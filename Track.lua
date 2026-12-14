@@ -798,7 +798,36 @@ function T.ScanQuestLog()
     end
 end
 
+-- this game has the retail pet journal, so owned pets are listed there (the old companion list can be empty)
+local function PetHit(name)
+    local ln = lower(name)
+    for pname, list in pairs(petIndex) do
+        if ln == pname or ln:find(pname, 1, true) or pname:find(ln, 1, true) then
+            for _, e in ipairs(list) do T.Raise(e.key, 2, "pet") end
+        end
+    end
+end
+
+function T.ScanPetJournal()
+    local J = C_PetJournal
+    if not (J and J.GetNumPets and J.GetPetInfoByIndex) then return end
+    local ok, n = pcall(J.GetNumPets)
+    if not ok then return end
+    if type(n) == "table" then n = n[1] end
+    for i = 1, tonumber(n) or 0 do
+        local ok2, petID, speciesID, owned, customName, level, fav, revoked, speciesName = pcall(J.GetPetInfoByIndex, i)
+        if ok2 and type(petID) == "table" then   -- some builds hand back one info table
+            local t = petID
+            speciesName, owned = t.speciesName or t.name, (t.owned ~= false)
+        end
+        if ok2 and owned ~= false and type(speciesName) == "string" and speciesName ~= "" then
+            if not issecretvalue or not issecretvalue(speciesName) then PetHit(speciesName) end
+        end
+    end
+end
+
 function T.ScanCompanions()
+    pcall(T.ScanPetJournal)
     if not (GetNumCompanions and GetCompanionInfo) then return end
     local n = GetNumCompanions("CRITTER") or 0
     for i = 1, n do
@@ -817,7 +846,7 @@ end
 
 local ev = CreateFrame("Frame")
 for _, e in ipairs({ "BAG_UPDATE_DELAYED", "QUEST_ACCEPTED", "QUEST_TURNED_IN", "QUEST_LOG_UPDATE", "COMPANION_LEARNED",
-    "COMPANION_UPDATE", "NEW_PET_ADDED", "GOSSIP_SHOW", "QUEST_GREETING", "QUEST_DETAIL", "QUEST_PROGRESS", "QUEST_COMPLETE",
+    "COMPANION_UPDATE", "NEW_PET_ADDED", "PET_JOURNAL_LIST_UPDATE", "GOSSIP_SHOW", "QUEST_GREETING", "QUEST_DETAIL", "QUEST_PROGRESS", "QUEST_COMPLETE",
     "GOSSIP_CLOSED", "QUEST_FINISHED", "PLAYER_ENTERING_WORLD" }) do
     pcall(ev.RegisterEvent, ev, e)
 end
@@ -1045,7 +1074,7 @@ ev:SetScript("OnEvent", function(_, event, a1, a2)
             qlTimer = true
             C_Timer.After(1, function() qlTimer = false T.ScanQuestIDs() end)
         end
-    elseif event == "COMPANION_LEARNED" or event == "COMPANION_UPDATE" or event == "NEW_PET_ADDED" then
+    elseif event == "COMPANION_LEARNED" or event == "COMPANION_UPDATE" or event == "NEW_PET_ADDED" or event == "PET_JOURNAL_LIST_UPDATE" then
         T.ScanCompanions()
     elseif event == "GOSSIP_SHOW" or event == "QUEST_GREETING" or event == "QUEST_DETAIL" or event == "QUEST_PROGRESS" or event == "QUEST_COMPLETE" then
         local npc = NpcName()

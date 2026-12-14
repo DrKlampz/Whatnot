@@ -3,6 +3,7 @@
 ## v0.5.2
 
 - Fixed: the Excitable Slime pet kept showing as something you still need after you had already unlocked it. It is now ticked off from its quest (WRIGGLE) being done.
+- Fixed: pets you own were not being found at all on this game (it showed 3 of 41 when the pet journal had 11). Whatnot now reads the pet journal, so every owned pet ticks itself.
 - Fixed: the same kind of miss for other things that come from a single quest (starter bags such as Book Bag and Collecting Basket, Silver of the Waves, Dawn Waker 2, Hyjal Postal Satchel and more, 24 in all). They now tick themselves from the game's own finished-quest record, even for quests you finished before installing Whatnot.
 
 ## v0.5.1
