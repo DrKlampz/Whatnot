@@ -169,7 +169,7 @@ for _, p in ipairs({ "Mechanical Squirrel", "Tiny Walking Bomb", "Lil' Smoky", "
 end
 Pet("Spectral Bear Cub", "Legacy reward: 25 Legacy points.", nil)
 Pet("Musical Gustjumper", "Hidden pet. Zephras Isle (51.5, 72.1): stand by the frogs on the rock and type /sing, then pick up the frog that hops next to you and use it.", nil, "zephras", 51.5, 72.1)
-Pet("Excitable Slime", "Hidden pet (Horde). Buy a Nutritious Slime Sludge from Boyle (56.2, 64.6), find the slime in the Undercity canal and /dance at it until it dances back and gives the quest WRIGGLE.", "H", "undercity", 56.2, 64.6)
+Pet("Excitable Slime", "Hidden pet (Horde). Buy a Nutritious Slime Sludge from Boyle (56.2, 64.6), find the slime in the Undercity canal and /dance at it until it dances back and gives the quest WRIGGLE.", "H", "undercity", 56.2, 64.6, nil, { qid = 97583 })
 Pet("Ta'shkal, Escaped Experiment", "Hunter tame on Mount Hyjal. Find the Corrupted Cat Figurine in the fel pools, then use the Lonely Lantern. Reported around Nov 21; check it in game.", nil, "hyjal", nil, nil, nil, { class = "HUNTER", lvl = 58 })
 Pet("Mystmane", "Hunter bear tame on Zephras Isle, level 13. Reported by one guide; check it in game.", nil, "zephras", nil, nil, nil, { class = "HUNTER", lvl = 13 })
 Pet("Baby Crocolisk", "Hidden pet (Alliance). Drops from Sewer Beast, a level 50 elite in the Stormwind canals. Needs a group.", "A", "stormwind")

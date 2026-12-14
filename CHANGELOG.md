@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.2
+
+- Fixed: the Excitable Slime pet kept showing as something you still need after you had already unlocked it. It is now ticked off from its quest (WRIGGLE) being done.
+
 ## v0.5.1
 
 - New: a "Closest to me" button in the window. It finds the nearest thing you still need, whether or not you were tracking it, starts tracking it and points the waypoint at it.
