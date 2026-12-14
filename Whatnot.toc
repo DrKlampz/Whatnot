@@ -17,6 +17,7 @@ Look.lua
 Changelog.lua
 LookSetup.lua
 Data.lua
+QuestIds.lua
 Track.lua
 Pins.lua
 UI.lua
