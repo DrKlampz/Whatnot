@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.4
+
+- New: Update check: each addon now tells you in chat, once, when a newer version is out. Players running it share their version with guildmates and group members, and anyone with an older copy is told. Nothing is sent to any website.
+
 ## v0.5.3
 
 - Fixed: pets you own were not being found at all on this game (it showed 3 of 41 when the pet journal had 11). Whatnot now reads the pet journal, so every owned pet ticks itself.

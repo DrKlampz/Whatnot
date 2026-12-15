@@ -2,6 +2,7 @@
 local C = _G.AddonChangelog or {}
 _G.AddonChangelog = C
 C["Whatnot"] = {
+    { v = "0.5.4", "New: Update check: each addon now tells you in chat, once, when a newer version is out. Players running it share their version with guildmates and group members, and anyone with an older copy is told. Nothing is sent to any website." },
     { v = "0.5.3", "Fixed: pets you own were not being found at all on this game (it showed 3 of 41 when the pet journal had 11). Whatnot now reads the pet journal, so every owned pet ticks itself." },
     { v = "0.5.2", "Fixed: the Excitable Slime pet kept showing as something you still need after you had already unlocked it. It is now ticked off from its quest (WRIGGLE) being done.", "Fixed: the same kind of miss for other things that come from a single quest (starter bags such as Book Bag and Collecting Basket, Silver of the Waves, Dawn Waker 2, Hyjal Postal Satchel and more, 24 in all). They now tick themselves from the game's own finished-quest record, even for quests you finished before installing Whatnot." },
     { v = "0.5.1", "New: a \"Closest to me\" button in the window. It finds the nearest thing you still need, whether or not you were tracking it, starts tracking it and points the waypoint at it.", "New: a \"My alts\" button that opens all your characters side by side with how many books, pets, secrets and bag steps each has done. The character list at the top also shows each one's total progress." },
@@ -13,5 +14,4 @@ C["Whatnot"] = {
     { v = "0.4.7", "Fixed: the list window failed to build on first open (blank list, wrong height, shared look not applied) because the Horde/Alliance note was anchored to the character picker incorrectly. Build and draw errors are now reported in /issues" },
     { v = "0.4.6", "New: the issue window (/issues) has a \"Copy for Discord\" button: it puts the issues in a message ready to paste into a Discord DM (add-ons cannot reach Discord themselves). Routine records such as a throttled auction house or a sound that played are filed under Notes, not counted as issues" },
     { v = "0.4.5", "Changed: the Look options window is roomier, so the controls no longer crowd each other" },
-    { v = "0.4.4", "New: crests for the window watermark. Pick one from the watermark/emblem list in the Look options: the Horde and Alliance crests, the Alliance lion, Kirin Tor, a Horde symbol, and a crest for every race (Human, Dwarf, Night Elf, Gnome, Draenei, Worgen, Orc, Troll, Tauren, Forsaken, Blood Elf, Goblin, Pandaren). The race and faction crests always show in their own colors" },
 }

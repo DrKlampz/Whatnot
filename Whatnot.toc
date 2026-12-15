@@ -21,3 +21,4 @@ QuestIds.lua
 Track.lua
 Pins.lua
 UI.lua
+VersionCheck.lua
