@@ -2,6 +2,7 @@
 local C = _G.AddonChangelog or {}
 _G.AddonChangelog = C
 C["Whatnot"] = {
+    { v = "0.5.5", "Fixed: the shared Welcome and What's new windows now wear the same look as every other window (faction colors, crest, close button) instead of a plain dark box. They are also listed with the other windows in the look options." },
     { v = "0.5.4", "New: Update check: each addon now tells you in chat, once, when a newer version is out. Players running it share their version with guildmates and group members, and anyone with an older copy is told. Nothing is sent to any website." },
     { v = "0.5.3", "Fixed: pets you own were not being found at all on this game (it showed 3 of 41 when the pet journal had 11). Whatnot now reads the pet journal, so every owned pet ticks itself." },
     { v = "0.5.2", "Fixed: the Excitable Slime pet kept showing as something you still need after you had already unlocked it. It is now ticked off from its quest (WRIGGLE) being done.", "Fixed: the same kind of miss for other things that come from a single quest (starter bags such as Book Bag and Collecting Basket, Silver of the Waves, Dawn Waker 2, Hyjal Postal Satchel and more, 24 in all). They now tick themselves from the game's own finished-quest record, even for quests you finished before installing Whatnot." },
@@ -13,5 +14,4 @@ C["Whatnot"] = {
     { v = "0.4.8", "Fixed: typing a color code in the color picker's box and pressing Apply gave an error on this client; it now sets the color", "New: 24 more corner pieces to choose from under Options and looks > Artwork > Corner pieces: Chinese fret, cloud and wave, Celtic knots, scrollwork, flourishes and geometric styles" },
     { v = "0.4.7", "Fixed: the list window failed to build on first open (blank list, wrong height, shared look not applied) because the Horde/Alliance note was anchored to the character picker incorrectly. Build and draw errors are now reported in /issues" },
     { v = "0.4.6", "New: the issue window (/issues) has a \"Copy for Discord\" button: it puts the issues in a message ready to paste into a Discord DM (add-ons cannot reach Discord themselves). Routine records such as a throttled auction house or a sound that played are filed under Notes, not counted as issues" },
-    { v = "0.4.5", "Changed: the Look options window is roomier, so the controls no longer crowd each other" },
 }
