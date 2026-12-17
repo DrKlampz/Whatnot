@@ -181,7 +181,7 @@ end
 local W
 local ROWH = 32
 local MAXROWS = 24
-local TOP_LIST = 198
+local TOP_LIST = 226
 
 local function MakeSelector(label, y, onLeft, onRight)
     local lbl = W:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -208,7 +208,7 @@ local function MakeDropdown(label, y, getChoices, onPick, width)
     local btn = CreateFrame("Button", nil, W, "UIPanelButtonTemplate")
     btn:SetHeight(22)
     if width then
-        btn:SetPoint("TOPRIGHT", -34, y) btn:SetWidth(width)
+        btn:SetPoint("TOPRIGHT", -12, y) btn:SetWidth(width)
     else
         local lbl = W:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
         lbl:SetPoint("TOPLEFT", 12, y - 4) lbl:SetText(label)
@@ -775,10 +775,10 @@ local function BuildWindow()
         ns.Print(("closest: %s%s. Now tracking it and pointing the waypoint at it."):format(e.name or e.key, d and (" (" .. Dist(d) .. ")") or ""))
         UI.Refresh()
     end)
-    W.closest:SetPoint("TOPLEFT", 96, -8)
+    W.closest:SetPoint("TOPLEFT", 12, -36)
     W.altsBtn = Btn(W, "My alts", 62, function() UI.ToggleAlts() end)
     W.altsBtn:SetPoint("LEFT", W.closest, "RIGHT", 4, 0)
-    W.who = MakeDropdown("", -8, function()
+    W.who = MakeDropdown("", -36, function()
         local out, me = {}, T.Me()
         local keys = {}
         for k in pairs(ns.db.chars) do keys[#keys + 1] = k end
@@ -793,8 +793,8 @@ local function BuildWindow()
             out[#out + 1] = { id = k, label = col .. k:gsub("%-.*$", "") .. "|r" .. (k == me and "  (you)" or "") .. ((c.level and c.level > 0) and ("  " .. c.level) or "") .. (function() local tt, _, dd = T.CharCounts(k) return tt > 0 and ("  |cff9a9a9a" .. dd .. "/" .. tt .. "|r") or "" end)(), current = (k == cur) }
         end
         return out
-    end, function(id) ns.db.viewChar = (id ~= T.Me()) and id or nil W.offset = 0 UI.Refresh() end, 200)
-    W.cat = MakeDropdown("Show", -34, function()
+    end, function(id) ns.db.viewChar = (id ~= T.Me()) and id or nil W.offset = 0 UI.Refresh() end, 230)
+    W.cat = MakeDropdown("Show", -64, function()
         local out = {}
         for _, c in ipairs(CATS) do
             out[#out + 1] = { id = c.id, label = c.name, current = ns.db.cat == c.id and not (c.id == "perk" and ns.db.perkGroup) }
@@ -811,16 +811,16 @@ local function BuildWindow()
         if g then ns.db.cat = "perk" ns.db.perkGroup = g else ns.db.cat = id ns.db.perkGroup = nil end
         W.offset = 0 UI.Refresh()
     end)
-    W.sort = MakeDropdown("Sort", -58, function()
+    W.sort = MakeDropdown("Sort", -88, function()
         local out = {}
         for _, s in ipairs(SORTS) do out[#out + 1] = { id = s[1], label = s[2], current = ns.db.sort == s[1] } end
         return out
     end, function(id) ns.db.sort = id UI.Refresh() end)
 
     W.bar = MakeBar(W)
-    W.bar:SetPoint("TOPLEFT", 12, -88) W.bar:SetPoint("TOPRIGHT", -12, -88)
+    W.bar:SetPoint("TOPLEFT", 12, -118) W.bar:SetPoint("TOPRIGHT", -12, -118)
     W.info = W:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    W.info:SetPoint("TOPLEFT", 12, -106) W.info:SetWidth(496) W.info:SetJustifyH("LEFT") W.info:SetHeight(26)
+    W.info:SetPoint("TOPLEFT", 12, -136) W.info:SetWidth(496) W.info:SetJustifyH("LEFT") W.info:SetHeight(26)
 
     -- filters
     local function Check(text, x, y, get, set)
@@ -835,17 +835,17 @@ local function BuildWindow()
         cb:SetScript("OnClick", function(self) set(not get()) UI.Refresh() end)
         return cb
     end
-    W.cbDone = Check("Hide finished", 12, -134, function() return ns.db.hideDone end, function(v) ns.db.hideDone = v W.offset = 0 end)
-    W.cbZone = Check("This zone only", 150, -134, function() return ns.db.thisZoneOnly end, function(v) ns.db.thisZoneOnly = v W.offset = 0 end)
+    W.cbDone = Check("Hide finished", 12, -164, function() return ns.db.hideDone end, function(v) ns.db.hideDone = v W.offset = 0 end)
+    W.cbZone = Check("This zone only", 150, -164, function() return ns.db.thisZoneOnly end, function(v) ns.db.thisZoneOnly = v W.offset = 0 end)
     W.count = W:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    W.count:SetPoint("TOPRIGHT", -14, -138) W.count:SetTextColor(0.65, 0.65, 0.7)
+    W.count:SetPoint("TOPRIGHT", -14, -168) W.count:SetTextColor(0.65, 0.65, 0.7)
 
     local all = Btn(W, "Track all shown", 120, function()
         if ReadOnly() then return end
         for _, e in ipairs(W.shown or {}) do if T.State(e.key) < 2 then T.SetPursued(e.key, true) end end
         UI.Refresh()
     end)
-    all:SetPoint("TOPLEFT", 12, -160)
+    all:SetPoint("TOPLEFT", 12, -190)
     local none = Btn(W, "Untrack all shown", 130, function()
         if ReadOnly() then return end
         for _, e in ipairs(W.shown or {}) do T.SetPursued(e.key, false) end
@@ -867,13 +867,13 @@ local function BuildWindow()
     tick:SetScript("OnLeave", function() GameTooltip:Hide() end)
 
     local hdr = W:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    hdr:SetPoint("TOPLEFT", 12, -186) hdr:SetText("Done")
+    hdr:SetPoint("TOPLEFT", 12, -216) hdr:SetText("Done")
     local hdr2 = W:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    hdr2:SetPoint("TOPLEFT", 56, -186) hdr2:SetText("Collectible")
+    hdr2:SetPoint("TOPLEFT", 56, -216) hdr2:SetText("Collectible")
     local hdr3 = W:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    hdr3:SetPoint("TOPRIGHT", -85, -186) hdr3:SetText("Track")
+    hdr3:SetPoint("TOPRIGHT", -85, -216) hdr3:SetText("Track")
     local hdr4 = W:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    hdr4:SetPoint("TOPRIGHT", -38, -186) hdr4:SetText("Go")
+    hdr4:SetPoint("TOPRIGHT", -38, -216) hdr4:SetText("Go")
 
     -- rows
     W.rows = {}
@@ -979,9 +979,9 @@ local function BuildWindow()
     W.status:SetTextColor(0.65, 0.65, 0.7)
     W.status:SetText("Tick the box when finished. Track shows it on your maps. Go points your arrow at it.")
     W.faction = W:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    -- tied to the character picker (not to the title, which a window look can move), so it can never sit on top of it
-    W.faction:SetPoint("RIGHT", W.who.frame, "LEFT", -8, 0)
-    W.faction:SetWidth(170) W.faction:SetJustifyH("RIGHT") W.faction:SetWordWrap(false)
+    -- on the title row, at the right: clear of the buttons and the character picker below it
+    W.faction:SetPoint("TOPRIGHT", W, "TOPRIGHT", -44, -15)
+    W.faction:SetWidth(200) W.faction:SetJustifyH("RIGHT") W.faction:SetWordWrap(false)
 
     ApplyLook()
     W:SetScript("OnShow", function() ApplyLook() UI.Refresh() end)

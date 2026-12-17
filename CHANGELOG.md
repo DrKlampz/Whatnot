@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.6
+
+- Fixed: the top of the window was crammed. The title, the faction note ("Horde (detected)"), Closest to me, My alts and the character picker were all squeezed onto one line and the faction note sat on top of My alts. The buttons and the character picker now have their own row, the faction note is on the title row, and everything below moved down to fit.
+
 ## v0.5.5
 
 - Fixed: the shared Welcome and What's new windows now wear the same look as every other window (faction colors, crest, close button) instead of a plain dark box. They are also listed with the other windows in the look options.
