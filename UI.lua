@@ -1223,6 +1223,8 @@ ns.AddHook("changed", function(key, old, new, why)
         if nx and T.manualKey and T.manualKey:match("^bag:") then T.manualKey = nil end
         if nx and ns.db.waypoint ~= "none" then pcall(T.SetWaypoint, nx, true) end
     end
+    -- finishing something you were tracking stops tracking it (the map pin and arrow move on to the next one)
+    if new == 2 and old < 2 and e.cat ~= "bag" and T.Pursued(key) then T.SetPursued(key, false) end
     if UI.RefreshAll then UI.RefreshAll() end
     if new == 2 and why ~= "manual" and why ~= "history" and ns.db.noticePickup and (T.Pursued(key) or e.cat == "bag") then
         ns.Print(("done: |cff55ff55%s|r"):format(e.name))

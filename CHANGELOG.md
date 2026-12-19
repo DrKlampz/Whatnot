@@ -5,6 +5,7 @@
 - Fixed: "Nearest first" (and the Closest to me button) only measured things in the zone you are standing in; everything in other zones was left in guide order. It now measures the straight-line distance across the continent, so the nearest zones come first, and things on another continent come last.
 - Fixed: a book you tick no longer vanishes at once while "Hide finished" is on. It stays in the list, greyed, until you reopen the window or change the filter, so a mis-click can be undone.
 - Changed: with "Hide finished" off, finished entries now sort to the bottom of "Nearest first", and far-away things say "other continent" instead of a huge number of kilometers.
+- Changed: ticking something off that you were tracking now stops tracking it, so a finished book no longer stays on the map and keeps the arrow.
 
 ## v0.5.7
 
