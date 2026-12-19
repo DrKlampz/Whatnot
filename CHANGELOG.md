@@ -4,6 +4,8 @@
 
 - Fixed: the Whirlwind weapon (Warrior) entry now ticks itself when you have finished the Whirlwind Weapon quest. It was never linked to the quest, so you had to tick it by hand.
 - New: the Big Bauble Bag (22 slots) in Bags and storage. It is the reward for The Wild King Must Die, the last of three quests from Jereman in the Hyjal Summit raid, added by the December 17 hotfix. If you killed the Wild King before the hotfix, Rix Xizzix in Booty Bay hands you the bag. It ticks itself once the bag is in your bags or bank.
+- New: twelve more bags in Bags and storage that had been left out: Gnoll Hide Sack, Large Rucksack, Murloc Skin Bag, Snakeskin Bag, Fel Steed Saddlebags, Sturdy Lunchbox, Pumpkin Bag, Supply Bag, Ribbly's Bandolier and Quiver (Hunters), and the Small Soul Pouch and Box of Souls (Warlocks).
+- New: 22 pets that had been left out: Arctic Hare, Brown Rabbit, Brown and Red Ground Squirrel, Eagle Owl, Jungle Boa, Plagued and Undercity Cockroach, Prairie Wolf Pup, Shadowgale Squirrel, Corrupted Kitten, Bronze Whelpling, Flowery Lashling, Hippogryph Hatchling, Wilted Lashling, the four Winter Veil present pets, Peddlefeet, Jubling and Bitter Baitling.
 
 ## v0.5.8
 
