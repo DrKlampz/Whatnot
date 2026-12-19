@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.7
+
+- Updated: the Dawn Waker secret was solved on December 10, so the last steps are now in the list: the Arcanum of Binding in Dire Maul North, Prince Tortheldrin's note, and forging Eluvi'tor at Altairus' lair on Zephras Isle with a group. Earlier steps were corrected too: the Star of Elune takes four players (not five), the Abyssal Mote only needs the chain up to The Name of the Beast, and Mordent needs the Befouled Water Globe in your bags.
+- New: the Shen'dorei Wisp pet, the reward at the end of the Dawn Waker secret.
+- Updated: Kyle's Gone Missing! now says what the quest asks for (find Tender Strider Meat and use it to lure Kyle home).
+
 ## v0.5.6
 
 - Fixed: the top of the window was crammed. The title, the faction note ("Horde (detected)"), Closest to me, My alts and the character picker were all squeezed onto one line and the faction note sat on top of My alts. The buttons and the character picker now have their own row, the faction note is on the title row, and everything below moved down to fit.
