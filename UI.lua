@@ -42,6 +42,7 @@ end
 
 local function Dist(d)
     if not d then return "" end
+    if d >= 4e6 then return "other continent" end
     if d >= 1000 then return ("%.1f km"):format(d / 1000) end
     return ("%d yd"):format(math.floor(d + 0.5))
 end
@@ -835,7 +836,7 @@ local function BuildWindow()
         cb:SetScript("OnClick", function(self) set(not get()) UI.Refresh() end)
         return cb
     end
-    W.cbDone = Check("Hide finished", 12, -164, function() return ns.db.hideDone end, function(v) ns.db.hideDone = v W.offset = 0 end)
+    W.cbDone = Check("Hide finished", 12, -164, function() return ns.db.hideDone end, function(v) ns.db.hideDone = v W.offset = 0 T.keepShown = nil end)
     W.cbZone = Check("This zone only", 150, -164, function() return ns.db.thisZoneOnly end, function(v) ns.db.thisZoneOnly = v W.offset = 0 end)
     W.count = W:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     W.count:SetPoint("TOPRIGHT", -14, -168) W.count:SetTextColor(0.65, 0.65, 0.7)
@@ -910,8 +911,12 @@ local function BuildWindow()
         r.box:SetScript("OnClick", function()
             if not r.entry or ReadOnly() then return end
             local k = r.entry.key
+            T.keepShown = T.keepShown or {}
             if r.entry.cat == "bag" then T.CycleState(k)   -- chain steps: not started, accepted, done
             else T.SetState(k, T.State(k) >= 2 and 0 or 2, "manual") end
+            -- a row you just ticked stays in the list (greyed) while "Hide finished" is on, so a mis-click can be undone;
+            -- it goes away the next time the window opens or the filter changes
+            if T.State(k) >= 2 then T.keepShown[k] = true else T.keepShown[k] = nil end
             UI.Refresh()
         end)
         r.box:SetScript("OnEnter", function(self)
@@ -986,6 +991,7 @@ local function BuildWindow()
     ApplyLook()
     W:SetScript("OnShow", function() ApplyLook() UI.Refresh() end)
     W:HookScript("OnHide", CloseMenu)
+    W:HookScript("OnHide", function() T.keepShown = nil end)
     if ns.WinLook then pcall(ns.WinLook.Attach, "main", W) end
 end
 

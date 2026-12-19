@@ -525,7 +525,7 @@ function T.List()
         elseif ok and cat ~= "all" then
             ok = e.cat == cat
         end
-        if ok and db.hideDone and T.State(e.key) >= 2 then ok = false end
+        if ok and db.hideDone and T.State(e.key) >= 2 and not (T.keepShown and T.keepShown[e.key]) then ok = false end
         if ok and db.thisZoneOnly and not ZoneMatches(e, pm) then ok = false end
         if ok then out[#out + 1] = e end
     end
@@ -542,7 +542,7 @@ function T.List()
         end)
     elseif sortBy == "distance" then
         local d = {}
-        for _, e in ipairs(out) do d[e] = T.Distance(e, pm, px, py) or 1e9 end
+        for _, e in ipairs(out) do d[e] = (T.Distance(e, pm, px, py) or 1e9) + (T.State(e.key) >= 2 and 1e10 or 0) end   -- finished ones last
         table.sort(out, function(a, b) if d[a] ~= d[b] then return d[a] < d[b] end return idx[a] < idx[b] end)
     end
     if cat == "perk" and db.perkGroup and ns.PerkGroup then
