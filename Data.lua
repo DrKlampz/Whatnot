@@ -254,6 +254,20 @@ Secret("Primeval Elemental's chamber", "A hidden room in The Drowned City. Kill 
 Secret("Scarlet Banner", "A cosmetic banner. Collect four Echoes, then use them on the statues in the Scarlet Monastery Library.", nil, nil, nil, { item = "Scarlet Banner" })
 Secret("Traveler's Symbols", "A sign toy in Blackrock Depths, reached by a jumping route (quest Ever After). The reward also includes Premo's Uniform and Student Fodder.", nil, nil, nil, { item = "Traveler's Symbols" })
 Secret("Scarlet Hearthstone (reported)", "A toy that may drop from High General Abbendis at Tyr's Hand. Players report it; the drop chance is unknown.", nil, nil, nil, { item = "Scarlet Hearthstone" })
+-- toys that had been left out (they are moved to the Toys group below)
+Secret("Everlasting Silvermoon Shimmerwine", "Toy: a bottle that never runs dry. Quest A Taste of Home in Dalaran (the dungeon), level 44 and up.", nil, nil, nil, { item = "Everlasting Silvermoon Shimmerwine", lvl = 44 })
+Secret("Dwarven Tradeskill Signpost", "Toy for Alliance players. Quest A Quick Craft in Ironforge, once you are Honored with the Azeroth Commerce Authority.", "ironforge", nil, nil, { item = "Dwarven Tradeskill Signpost", fac = "A" })
+Secret("Orcish Tradeskill Signpost", "Toy for Horde players. Quest A Quick Craft in Orgrimmar, once you are Honored with Durotar Supply and Logistics.", "orgrimmar", nil, nil, { item = "Orcish Tradeskill Signpost", fac = "H" })
+Secret("Unleashed Swarm", "Toy that drops from Lapress, a level 60 rare elite in Silithus.", "silithus", nil, nil, { item = "Unleashed Swarm", lvl = 60 })
+Secret("Piccolo of the Flaming Fire", "Toy that drops from Hearthsinger Forresten in Stratholme. You need level 53 to use it.", nil, nil, nil, { item = "Piccolo of the Flaming Fire", lvl = 53 })
+Secret("Orb of Deception", "Toy and a world drop from level 50 and higher monsters. You need level 54 to use it.", nil, nil, nil, { item = "Orb of Deception", lvl = 50 })
+Secret("World Enlarger", "Engineering toy. The schematic drops in Blackrock Depths; only a Gnomish Engineer with Engineering 250 can use it.", nil, nil, nil, { item = "World Enlarger" })
+Secret("Steam Tonk Controller", "Engineering toy (skill 275 to craft). Buy the schematic for 40 Darkmoon Prize Tickets at the Darkmoon Faire.", nil, nil, nil, { item = "Steam Tonk Controller" })
+Secret("Snowmaster 9000", "Engineering toy (skill 190 to use). The schematic comes from a Winter Veil gift.", nil, nil, nil, { item = "Snowmaster 9000" })
+Secret("Centaur Banner Deployment Device", "Engineering toy (skill 190). The schematic is sold by the Magram quartermaster at Honored or the Gelkis quartermaster at Exalted, in Desolace.", "desolace", nil, nil, { item = "Centaur Banner Deployment Device" })
+Secret("Elune's Lantern", "Toy from the Lunar Festival quest Elune's Blessing. Level 40 and up, and you need a group to kill Omen.", nil, nil, nil, { item = "Elune's Lantern", lvl = 40 })
+-- Barrow Deeps secret chain, found Dec 18
+Secret("Sonya's Darkened Glaive (Barrow Deeps, Quel'Shalla chain)", "A second secret weapon chain found in the Barrow Deeps raid. Sonya's Darkened Glaive (a one-hand sword with the Glaive look and -11 Stamina, from the Cache of the Warden) starts a quest chain that upgrades it into Quel'Shalla, the Perfect Darkness. The chain needs the Umbrinoth fight, which only 17 guilds had cleared when it was reported. Nobody has finished it yet.", nil, nil, nil, { lvl = 60 })
 Secret("Linken's Boots of Iron (reported)", "Heavy boots in the Drowned City. The drop source is disputed, so check it in game.", nil, nil, nil, { item = "Linken's Boots of Iron" })
 Secret("Hyjal Postal Clasp", "Level 56, +5% running and swimming speed. Same chain as the Hyjal Postal Satchel: take Mending Communications from Sebelia near the Summit of Eternity (about 70.8, 51.4), deliver the mail around Everlook in Winterspring, and finish Top of the Post.", "hyjal", 70.8, 51.4, { lvl = 56, item = "Hyjal Postal Clasp" })
 Secret("Study the Well (unsolved)", "Podcast board, episode 8, points at a well on Mount Hyjal. The numbers on it are disputed and nobody has solved it.", "hyjal")
@@ -517,6 +531,9 @@ do
     local TOYS = {
         "Alcaz Operative Disguise", "Traveler's Symbols", "Scarlet Hearthstone (reported)", "Scarlet Banner",
         "Savory Whimsyfin Delight", "Krol'dok Battlegear", "Legacy reward: Replica Ironforge Air Rifle (toy)",
+        "Everlasting Silvermoon Shimmerwine", "Dwarven Tradeskill Signpost", "Orcish Tradeskill Signpost", "Unleashed Swarm",
+        "Piccolo of the Flaming Fire", "Orb of Deception", "World Enlarger", "Steam Tonk Controller", "Snowmaster 9000",
+        "Centaur Banner Deployment Device", "Elune's Lantern",
     }
     local UNPLAYABLE = { "Taldramir (not playable yet)" }
     local GROUPS = {
