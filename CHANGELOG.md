@@ -3,6 +3,7 @@
 ## v0.5.9
 
 - Fixed: the Whirlwind weapon (Warrior) entry now ticks itself when you have finished the Whirlwind Weapon quest. It was never linked to the quest, so you had to tick it by hand.
+- New: the Big Bauble Bag (22 slots) in Bags and storage. It is the reward for The Wild King Must Die, the last of three quests from Jereman in the Hyjal Summit raid, added by the December 17 hotfix. If you killed the Wild King before the hotfix, Rix Xizzix in Booty Bay hands you the bag. It ticks itself once the bag is in your bags or bank.
 
 ## v0.5.8
 

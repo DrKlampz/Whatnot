@@ -290,6 +290,7 @@ BagQ(nil, "Darkmoon Storage Box", 14, nil, nil, 30, "Bought at the Darkmoon Fair
 BagQ("riverglades", "Matriarch Quiver", 14, "A Hunter's Quiver", nil, 40, "A quiver, so it is for hunters.", nil, nil, { class = "HUNTER", npc = 2850 })
 BagQ(nil, "Onyxia Hide Backpack", 18, nil, nil, 60, "Drops from Onyxia.")
 BagQ(nil, "Wayfarer's Knapsack", 16, nil, nil, 55, "Drops from Ribbly Screwspigot in Blackrock Depths. Unique.")
+BagQ(nil, "Big Bauble Bag", 22, "The Wild King Must Die", nil, 60, "The biggest normal bag right now. Bind on pickup, unique. Reward for the last of three quests from Jereman, a raven who moves around the Hyjal Summit raid: The Gods of the Summit (explore the Verdant Labyrinth, the Undergrove and the Southern Peaks), The Darkness Below (defeat Nythus the Dreambound), then The Wild King Must Die (defeat The Wild King). Killed him before the December 17 hotfix added the bag? Speak to Rix Xizzix, the Lost and Found vendor in Booty Bay (28.6, 74.8).")
 
 ---------------------------------------------------------------------------
 -- Professions and unlocks (the new Forever profession systems; details from player guides, so a little can be off)
