@@ -18,7 +18,7 @@ local Z = {   -- zone key = { display name, uiMapID }
     hillsbrad = { "Hillsbrad Foothills", 1424 }, redridge = { "Redridge Mountains", 1433 },
     zephras = { "Zephras Isle", nil }, brm = { "Blackrock Mountain", nil },
     teldrassil = { "Teldrassil", 1438 }, durotar = { "Durotar", 1411 }, mulgore = { "Mulgore", 1412 },
-    hyjal = { "Mount Hyjal", nil }, riverglades = { "Riverglades", nil },
+    hyjal = { "Mount Hyjal", nil }, silithus = { "Silithus", nil }, riverglades = { "Riverglades", nil },
 }
 ns.ZONES = Z
 
@@ -60,7 +60,7 @@ ns.LIBRARIAN_POINTS = {
 ns.MILESTONES = {
     { books = 10, lvl = 1,  quest = "Friend of the Library", rewards = "Scholarly Pendant or Erudite's Amulet" },
     { books = 20, lvl = 20, quest = "Greater Friend of the Library", rewards = "Field Researcher's Loop or Philanthropist's Ring" },
-    { books = 25, lvl = 35, quest = "Greater Friend of the Library", rewards = "Truthseeker's Bow, Crest of Elucidation or Researcher's Night Light" },
+    { books = 25, lvl = 30, quest = "Greater Friend of the Library", rewards = "Truthseeker's Bow (needs level 40), Crest of Elucidation or Researcher's Night Light" },
     { books = 35, lvl = 50, quest = "Greater Friend of the Library", rewards = "Antique Bulwark, Artifact Seeker's Pendant or Museum Keeper's Chain" },
 }
 
@@ -70,7 +70,7 @@ end
 Book("elwynn", "Tower of Azora, top floor", 65.4, 70.1, 1, "A", "Archmage Theocritus' Research Journal")
 Book("ironforge", "Hall of Explorers, library table", 75.7, 10.5, 1, "A", "Archmage Antonidas: The Unabridged Autobiography")
 Book("tirisfal", "Brill, alchemy building", 59.4, 52.3, 1, "H", "The Apothecary's Metaphysical Primer")
-Book("silverpine", "The Sepulcher", 43.4, 41.2, 10, "H", "Ataeric: On Arcane Curiosities")
+Book("silverpine", "The Sepulcher, in a tomb next to Sebastian Meloche", 43.4, 41.2, 10, "H", "Ataeric: On Arcane Curiosities", "Some guides list it; one says it has not been confirmed in Forever yet.")
 Book("silverpine", "Ambermill town hall, bookshelf", 63.5, 63.1, 10, "H", "The Dalaran Digest, Vol. 23")
 Book("lochmodan", "Thelsamar inn", 35.6, 48.9, 10, "A", "Rumi of Gnomeregan: The Collected Works", "The same book is also at Sentinel Hill. You can only take one copy.", "book:rumi")
 Book("lochmodan", "Mo'grosh Stronghold, left branch of the ogre cave", 77.5, 14.1, 10, "A", "Runes of the Sorcerer-Kings")
@@ -99,7 +99,7 @@ Book("orgrimmar", "Valley of Spirits, mural at Darkbriar Lodge", 38.6, 78.4, 1, 
 Book("darkshore", "Ruins of Mathystra, stone stairs", 59.6, 22.2, 10, "A", "Nar'thalas Almanac, Vol. 74")
 Book("barrens", "The Sludge Fen, control room atop the Venture Co. rig", 56.3, 8.8, 10, "H", "Arcanic Systems Manual")
 Book("barrens", "Ratchet, upstairs in the engineering house", 62.7, 36.3, 10, nil, "Baxtan: On Destructive Magics")
-Book("barrens", "Cavern of Mists, back chamber near Wailing Caverns", 46.0, 36.4, 10, "H", "Secrets of the Dreamers")
+Book("barrens", "Cavern of Mists, back chamber near Wailing Caverns", 46.0, 36.4, 10, "H", "Secrets of the Dreamers", "Some guides also give a second spot at (52.8, 54.7), if the first is empty.")
 Book("stonetalon", "Grimtotem Post, barrel in a tent", 74.4, 85.7, 15, nil, "Fury of the Land")
 Book("needles", "Darkcloud Pinnacle, largest hut", 34.4, 40.0, 25, nil, "Geomancy: The Stone-Cold Truth")
 Book("desolace", "Thunder Axe Fortress, bench in the main hall", 55.1, 26.2, 30, nil, "Demons and You")
@@ -139,7 +139,7 @@ end
 for _, p in ipairs({ "Bombay", "Cornish Rex", "Orange Tabby", "Silver Tabby" }) do
     Pet(p, "Sold by Donni Anthania, Elwynn Forest.", "A", "elwynn")
 end
-Pet("White Kitten", "Sold by Lil Timmy, Stormwind City.", "A", "stormwind")
+Pet("White Kitten", "Sold by Xaphod Bizznox in Stonetalon Mountains (71.4, 99.4) for 60 silver, limited stock of one. Lil Timmy in Stormwind City may also sell it (not confirmed).", nil, "stonetalon", 71.4, 99.4)
 Pet("Cockatiel", "Sold by Narkk, Stranglethorn Vale.", nil, "stv")
 Pet("Senegal", "Sold by Narkk, Stranglethorn Vale.", nil, "stv")
 Pet("Ancona Chicken", "Sold by Magus Tirth, Thousand Needles.", nil, "needles")
@@ -172,6 +172,15 @@ Pet("Musical Gustjumper", "Hidden pet. Zephras Isle (51.5, 72.1): stand by the f
 Pet("Excitable Slime", "Hidden pet (Horde). Buy a Nutritious Slime Sludge from Boyle (56.2, 64.6), find the slime in the Undercity canal and /dance at it until it dances back and gives the quest WRIGGLE.", "H", "undercity", 56.2, 64.6, nil, { qid = 97583 })
 Pet("Ta'shkal, Escaped Experiment", "Hunter tame on Mount Hyjal. Find the Corrupted Cat Figurine in the fel pools, then use the Lonely Lantern. Reported around Nov 21; check it in game.", nil, "hyjal", nil, nil, nil, { class = "HUNTER", lvl = 58 })
 Pet("Shen'dorei Wisp", "Reward for finishing the Dawn Waker secret (Eluvi'tor at Altairus' lair, Zephras Isle). It arrives in your bags shortly after.", nil, "zephras", 58.1, 24.1)
+Pet("Prairie Chicken", "Hidden pet (Alliance, level 1). Farmer Saldean's farm in Westfall: buy the feed, /chicken at a chicken until it offers the quest CLUCK!, /cheer, hand over the feed and loot the egg.", "A", "westfall", 56.0, 31.2)
+Pet("Wild Chicken", "Hidden pet. Mount Hyjal, west side (about 13 to 16, 45 to 56). Gather berries (13.5, 44.3), then the same /chicken chain as the Prairie Chicken. Hyjal Berries can also drop from Hyjal Bears and Deadwood Furbolgs (Dec 17 hotfix).", nil, "hyjal", 13.5, 44.3)
+Pet("Weevil K. Neevil", "Quest from Amaryllis Webb, Swamp of Sorrows (about 25, 54). From level 25 (about 35 is easier). You catch three insects in other zones.", nil, "swamp", 25.0, 54.0)
+Pet("Minimule", "Buy a Packmule Treat from your faction's supply officer: Tamelyn Aldridge in Redridge Mountains (Alliance) or Gishah in The Barrens (Horde). Needs Revered and 1,500 Merchant's Favor.", nil, nil)
+Pet("Condor Hatchling", "Rare drop (a Shaking Egg) from Lord Condar in Loch Modan, in the eastern and southeastern parts.", nil, "lochmodan")
+Pet("Tallstrider Hatchling", "Rare drop from the Strider Clutchmother in southern Darkshore.", nil, "darkshore")
+Pet("Minfernal", "Rare elite Immolatus in Felwood. A group is recommended.", nil, "felwood")
+Pet("Spawn of Grubthor", "Rare drop from Grubthor in Silithus. The pet needs level 50 to use.", nil, "silithus")
+Pet("Frosty Lashling", "Blackmaw Hold: the repeatable quest Feeding Time! from the Flesh-Eating Lasher, using Fel-Tainted Flesh from Lagashi Satyrs. The drop rate is not confirmed.", nil, nil)
 Pet("Mystmane", "Hunter bear tame on Zephras Isle, level 13. Reported by one guide; check it in game.", nil, "zephras", nil, nil, nil, { class = "HUNTER", lvl = 13 })
 Pet("Baby Crocolisk", "Hidden pet (Alliance). Drops from Sewer Beast, a level 50 elite in the Stormwind canals. Needs a group.", "A", "stormwind")
 
@@ -225,7 +234,7 @@ Secret("Scarlet Hearthstone (reported)", "A toy that may drop from High General 
 Secret("Linken's Boots of Iron (reported)", "Heavy boots in the Drowned City. The drop source is disputed, so check it in game.", nil, nil, nil, { item = "Linken's Boots of Iron" })
 Secret("Hyjal Postal Clasp", "Level 56, +5% running and swimming speed. Same chain as the Hyjal Postal Satchel: take Mending Communications from Sebelia near the Summit of Eternity (about 70.8, 51.4), deliver the mail around Everlook in Winterspring, and finish Top of the Post.", "hyjal", 70.8, 51.4, { lvl = 56, item = "Hyjal Postal Clasp" })
 Secret("Study the Well (unsolved)", "Podcast board, episode 8, points at a well on Mount Hyjal. The numbers on it are disputed and nobody has solved it.", "hyjal")
-Secret("Strahnbrad mystery", "Outside the Strahnbrad forge, Alterac Mountains: hit both bellows with fire damage. Another guide says it is solved and also rewards an Ancient Fire Elemental (Horde confirmed). Datamined Dec 1 and not seen on live servers yet in other lists: a Singed Note, dropped by Syndicate Wizards or Argus Shadow Mages, starts a chain that rewards the Brilliant Cloak.", "alterac", nil, nil, { item = "Brilliant Cloak" })
+Secret("Strahnbrad mystery", "Solved (level 25). Outside the Strahnbrad forge, Alterac Mountains: hit both bellows with fire damage to wake a fire elemental. Reward: an Ancient Fire Elemental fight (Horde confirmed) and a caster cloak. Datamined Dec 1 and not seen on live servers yet in other lists: a Singed Note, dropped by Syndicate Wizards or Argus Shadow Mages, starts a chain that rewards the Brilliant Cloak.", "alterac", nil, nil, { item = "Brilliant Cloak" })
 Secret("Embrace of the Viper", "Druids: wear all five pieces of the Wailing Caverns 'of the Fang' set (one from each boss) to turn into a serpent.", nil)
 Secret("Blessing of Kalimdor", "Collect two pieces of the Barrens rare set (Humar the Pridelord, Swiftmane, Takk the Leaper): +5% movement speed in the Barrens and Stonetalon. The Tidal Charm (longer naga stun) also drops from these rares. Spawn spots are unconfirmed.", "barrens")
 Secret("Savory Whimsyfin Delight", "Recipe drops from random mobs (for example Great Goretusks in Redridge). Cook it and eat it for an orc ninja or pirate outfit.", "redridge")
@@ -358,7 +367,7 @@ Perk("Taldramir (not playable yet)", "An official clue for Spring 2027. Not play
 Perk("Campfire blueprints (Journeyman and Expert)", "Cooking recipes you get at Cooking skill 90 and 200. They are also sold on the auction house. They unlock the bigger campfires.", nil, nil, nil, { lvl = 10 })
 Perk("Blackmaw Pouch", "Drops in Blackmaw Hold. Turn it in to Ekkal in Azshara for Timbermaw Hold reputation.", "azshara", nil, nil, { lvl = 48 })
 Perk("Krol'dok Battlegear", "Krol'dok Stronghold. Five plate pieces; wearing the set turns you into an ogre.", nil, nil, nil, { lvl = 40 })
-Perk("Rare-spawn pets", "Some rare enemies drop a companion or a toy, one per rare: Stormwind canals, Felwood, Silithus and others. The full list is not confirmed.", nil, nil, nil, { lvl = 1 })
+Perk("Rare-spawn pets", "Some rare enemies drop a companion or a toy, one per rare: the Sewer Beast in the Stormwind canals, Immolatus in Felwood, Grubthor in Silithus, Lord Condar in Loch Modan and the Strider Clutchmother in Darkshore (each is also listed as a pet). A silithid swarm toy is reported too. The full list is not confirmed.", nil, nil, nil, { lvl = 1 })
 Perk("Unsolved mysteries", "Open questions players are still chasing, such as the island south of Land's End. Nothing is confirmed.", nil, nil, nil, { lvl = 1 })
 Perk("Ruins of Lordaeron bosses", "Summon them at the glowing knight statue. Viktor comes from a ruined house fireplace. Caster gear and the Scepter of the Abandoned.", nil, nil, nil, { lvl = 15 })
 Perk("Thunder Applejack", "Alliance. Find four Shiny Red Apples and the unmarked still in Elwynn Forest.", "elwynn", nil, nil, { fac = "A", item = "Thunder Applejack" })

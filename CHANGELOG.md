@@ -5,6 +5,11 @@
 - Updated: the Dawn Waker secret was solved on December 10, so the last steps are now in the list: the Arcanum of Binding in Dire Maul North, Prince Tortheldrin's note, and forging Eluvi'tor at Altairus' lair on Zephras Isle with a group. Earlier steps were corrected too: the Star of Elune takes four players (not five), the Abyssal Mote only needs the chain up to The Name of the Beast, and Mordent needs the Befouled Water Globe in your bags.
 - New: the Shen'dorei Wisp pet, the reward at the end of the Dawn Waker secret.
 - Updated: Kyle's Gone Missing! now says what the quest asks for (find Tender Strider Meat and use it to lure Kyle home).
+- Updated: the 25-book library reward needs character level 30 (it was listed as 35), and Truthseeker's Bow needs level 40.
+- New: the hidden pets that were missing: Prairie Chicken, Wild Chicken, Weevil K. Neevil, Minimule, Condor Hatchling, Tallstrider Hatchling, Minfernal, Spawn of Grubthor and Frosty Lashling, each with how to get it.
+- Updated: the White Kitten is sold by Xaphod Bizznox in Stonetalon Mountains (71.4, 99.4), limited stock, for both factions. Lil Timmy in Stormwind is not confirmed.
+- Updated: the Strahnbrad mystery is marked solved (level 25, Ancient Fire Elemental fight and a caster cloak). The rare-spawn pets entry now names the rares.
+- Updated: notes on Ataeric: On Arcane Curiosities (some guides say it is not confirmed yet) and a second spot for Secrets of the Dreamers.
 
 ## v0.5.6
 
