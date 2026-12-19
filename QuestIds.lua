@@ -6,6 +6,7 @@ local QID = {
     ["secret:silverofthewaves"] = 86614,   -- Silver of the Waves
     ["secret:earlyrelicsdruidandshaman"] = 94411,   -- Early relics (Druid and Shaman)
     ["secret:dawnwaker2nightwatchmanstorch"] = 98372,   -- Dawn Waker 2: Night Watchman's Torch
+    ["perk:whirlwindweaponwarrior"] = 1792,   -- Whirlwind Weapon (Warrior, level 30 chain)
     ["bagq:bookbag"] = 91775,   -- Book Bag (6 slots)
     ["bagq:canvaslatchbag"] = 97277,   -- Canvas Latchbag (6 slots)
     ["bagq:softsabersack"] = 87288,   -- Soft Saber Sack (6 slots)

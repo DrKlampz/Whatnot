@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.9
+
+- Fixed: the Whirlwind weapon (Warrior) entry now ticks itself when you have finished the Whirlwind Weapon quest. It was never linked to the quest, so you had to tick it by hand.
+
 ## v0.5.8
 
 - Fixed: "Nearest first" (and the Closest to me button) only measured things in the zone you are standing in; everything in other zones was left in guide order. It now measures the straight-line distance across the continent, so the nearest zones come first, and things on another continent come last.
