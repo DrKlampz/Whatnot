@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.8
+
+- Fixed: "Nearest first" (and the Closest to me button) only measured things in the zone you are standing in; everything in other zones was left in guide order. It now measures the straight-line distance across the continent, so the nearest zones come first, and things on another continent come last.
+
 ## v0.5.7
 
 - Updated: the Dawn Waker secret was solved on December 10, so the last steps are now in the list: the Arcanum of Binding in Dire Maul North, Prince Tortheldrin's note, and forging Eluvi'tor at Altairus' lair on Zephras Isle with a group. Earlier steps were corrected too: the Star of Elune takes four players (not five), the Abyssal Mote only needs the chain up to The Name of the Beast, and Mordent needs the Befouled Water Globe in your bags.

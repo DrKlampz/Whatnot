@@ -270,12 +270,28 @@ function T.Offset(map, x, y, pm, px, py)
     return (x - px) / 100 * w, -(y - py) / 100 * h
 end
 
+-- a point on any zone map as a position on its continent (yards): lets things in other zones be compared too
+local function WorldPos(map, x, y)
+    if not (map and x and y and C_Map and C_Map.GetWorldPosFromMapPos and CreateVector2D) then return nil end
+    local ok, cont, pos = pcall(C_Map.GetWorldPosFromMapPos, map, CreateVector2D(x / 100, y / 100))
+    if not ok or not cont or not pos or not pos.GetXY then return nil end
+    local wx, wy = pos:GetXY()
+    if not wx then return nil end
+    return cont, wx, wy
+end
+
 function T.Distance(e, pm, px, py)
     local t = T.Target(e)
     if not t or not t.map then return nil end
     local dx, dy = T.Offset(t.map, t.x, t.y, pm, px, py)
-    if not dx then return nil end
-    return math.sqrt(dx * dx + dy * dy)
+    if dx then return math.sqrt(dx * dx + dy * dy) end
+    -- another zone: straight-line distance across the continent; another continent comes after everything on this one
+    if not pm then pm, px, py = T.PlayerPos() end
+    local c1, x1, y1 = WorldPos(pm, px, py)
+    local c2, x2, y2 = WorldPos(t.map, t.x, t.y)
+    if not (c1 and c2) then return nil end
+    if c1 ~= c2 then return 5e6 end
+    return math.sqrt((x1 - x2) ^ 2 + (y1 - y2) ^ 2)
 end
 
 ---------------------------------------------------------------------------
