@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.11
+
+- Updated: the Barrow Deeps secret (Sonya's Darkened Glaive and Quel'Shalla) now lists the whole chain: Maerion Thaelemaches in Hyjal, Lorekeeper Lydros in Dire Maul, then the secret boss Umbrinoth.
+
 ## v0.5.10
 
 - Updated: the three whelp pets (Tiny Crimson, Dark and Tiny Emerald) now say which creatures drop them, from the latest ForeverDB data.
