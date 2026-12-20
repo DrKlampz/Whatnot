@@ -208,9 +208,9 @@ Pet("Mystmane", "Hunter bear tame on Zephras Isle, level 13. Reported by one gui
 Pet("Baby Crocolisk", "Hidden pet (Alliance). Drops from Sewer Beast, a level 50 elite in the Stormwind canals. Needs a group.", "A", "stormwind")
 
 -- more companion pets with known sources (exact drop sources are not listed by the guides, so these say where to look)
-Pet("Tiny Crimson Whelp", "Drops in the Wetlands. Exact source not listed yet.", nil, "wetlands")
-Pet("Dark Whelp", "Drops in the Badlands and Dustwallow Marsh. Exact source not listed yet.", nil, "badlands")
-Pet("Tiny Emerald Whelp", "Drops in the Swamp of Sorrows. Exact source not listed yet.", nil, "swamp")
+Pet("Tiny Crimson Whelp", "Drops from Red Whelps in the Wetlands (item: Tiny Crimson Whelpling).", nil, "wetlands")
+Pet("Dark Whelp", "Drops from Searing Whelps, in the Badlands and Dustwallow Marsh (item: Dark Whelpling).", nil, "badlands")
+Pet("Tiny Emerald Whelp", "Drops from Dreaming Whelps in the Swamp of Sorrows (item: Tiny Emerald Whelpling).", nil, "swamp")
 Pet("Azure Whelp", "Drops in Winterspring. Exact source not listed yet.", nil, "winterspring")
 Pet("Disgusting Oozeling", "Drops from oozes in mid to high level zones.", nil, nil)
 Pet("Hyacinth Macaw", "Drops in Stranglethorn Vale.", nil, "stv")

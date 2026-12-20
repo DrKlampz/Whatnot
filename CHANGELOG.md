@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.10
+
+- Updated: the three whelp pets (Tiny Crimson, Dark and Tiny Emerald) now say which creatures drop them, from the latest ForeverDB data.
+
 ## v0.5.9
 
 - Fixed: the Whirlwind weapon (Warrior) entry now ticks itself when you have finished the Whirlwind Weapon quest. It was never linked to the quest, so you had to tick it by hand.
