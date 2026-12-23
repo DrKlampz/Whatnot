@@ -424,6 +424,8 @@ Perk("Taldramir (not playable yet)", "An official clue for Spring 2027. Not play
 Perk("Campfire blueprints (Journeyman and Expert)", "Cooking recipes you get at Cooking skill 90 and 200. They are also sold on the auction house. They unlock the bigger campfires.", nil, nil, nil, { lvl = 10 })
 Perk("Blackmaw Pouch", "Drops in Blackmaw Hold. Turn it in to Ekkal in Azshara for Timbermaw Hold reputation.", "azshara", nil, nil, { lvl = 48 })
 Perk("Krol'dok Battlegear", "Krol'dok Stronghold. Five plate pieces; wearing the set turns you into an ogre.", nil, nil, nil, { lvl = 40 })
+Perk("Witherbark gong (Arathi Highlands)", "Level 35, both factions. Witherbark trolls in the cave behind Witherbark Village (southernmost Arathi) drop the Witherbark Mallet (about 7 to 11%). Keep it in your bags and hit the gong deep in the cave: two Witherbark Champions and a Witherbark Goliath (very hard hitting elite, bring a group) spawn. The Goliath can drop Goliath's Wristguards, which start a one-time quest from your bags for a large chunk of XP. Also drops Formula: Enchant Gloves - Skinning and Waylaid Crates.", "arathi", 67.5, 80.9, { lvl = 35, item = "Goliath's Wristguards" })
+Perk("Chain of the Scarlet Crusade (hidden bonus)", "Six mail pieces from Scarlet Monastery: Scarlet Gauntlets, Chestpiece, Belt, Leggings, Boots and Wristguards (most are bind on equip, so the auction house has them). Wearing all six unlocks a hidden bonus: after you die you can self-resurrect from a Scarlet Guardian prompt with about 5 to 10% health. Players disagree on the cooldown (every 9 minutes or once per instance), so check it in game.", nil, nil, nil, { lvl = 30 })
 Perk("Rare-spawn pets", "Some rare enemies drop a companion or a toy, one per rare: the Sewer Beast in the Stormwind canals, Immolatus in Felwood, Grubthor in Silithus, Lord Condar in Loch Modan and the Strider Clutchmother in Darkshore (each is also listed as a pet). A silithid swarm toy is reported too. The full list is not confirmed.", nil, nil, nil, { lvl = 1 })
 Perk("Unsolved mysteries", "Open questions players are still chasing, such as the island south of Land's End. Nothing is confirmed.", nil, nil, nil, { lvl = 1 })
 Perk("Ruins of Lordaeron bosses", "Summon them at the glowing knight statue. Viktor comes from a ruined house fireplace. Caster gear and the Scepter of the Abandoned.", nil, nil, nil, { lvl = 15 })
@@ -549,7 +551,8 @@ do
         ["Hidden finds"] = { "Thunder Applejack", "Whispering Horror (XP)", "Malignant Root", "Graverobber's Shovel and Rockslicer",
             "The Bloody Map", "Partners in Crime", "Drunken Dwarf Tavern", "Brother Zendraas", "Ruins of Lordaeron bosses",
             "Blackmaw Pouch", "Campfire blueprints (Journeyman and Expert)", "Rare-spawn pets", "Unsolved mysteries",
-            "Kyle's Gone Missing!", "Night Watchman's Torch", "Tidal Charm" },
+            "Kyle's Gone Missing!", "Night Watchman's Torch", "Tidal Charm",
+            "Witherbark gong (Arathi Highlands)", "Chain of the Scarlet Crusade (hidden bonus)" },
     }
     local function find(name) for _, e in ipairs(E) do if e.name == name then return e end end end
     for _, n in ipairs(TOYS) do local e = find(n) if e then e.cat = "toy" end end

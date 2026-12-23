@@ -4,6 +4,7 @@
 
 - New: Winter Veil (December 15 to January 2): the Wand of Holiday Cheer and Mechanical Greench toys, the Red and Green Winter Hats (with the dungeon bosses that drop them best), and the seasonal vendor patterns, Disguise Kit and Greench quest.
 - Updated: the Barrow Deeps secret (Sonya's Darkened Glaive and Quel'Shalla) now lists the whole chain: Maerion Thaelemaches in Hyjal, Lorekeeper Lydros in Dire Maul, then the secret boss Umbrinoth.
+- New: the Witherbark gong in Arathi (mallet, Goliath and Goliath's Wristguards quest) and the hidden self-resurrect bonus of the Scarlet Crusade mail set.
 
 ## v0.5.10
 
