@@ -266,6 +266,12 @@ Secret("Steam Tonk Controller", "Engineering toy (skill 275 to craft). Buy the s
 Secret("Snowmaster 9000", "Engineering toy (skill 190 to use). The schematic comes from a Winter Veil gift.", nil, nil, nil, { item = "Snowmaster 9000" })
 Secret("Centaur Banner Deployment Device", "Engineering toy (skill 190). The schematic is sold by the Magram quartermaster at Honored or the Gelkis quartermaster at Exalted, in Desolace.", "desolace", nil, nil, { item = "Centaur Banner Deployment Device" })
 Secret("Elune's Lantern", "Toy from the Lunar Festival quest Elune's Blessing. Level 40 and up, and you need a group to kill Omen.", nil, nil, nil, { item = "Elune's Lantern", lvl = 40 })
+-- Feast of Winter Veil (December 15 to January 2)
+Secret("Wand of Holiday Cheer", "Winter Veil toy. Open the Festive Gift (level 10) under the tree in Ironforge or Orgrimmar. Presents open from December 25 to January 2.", nil, nil, nil, { item = "Wand of Holiday Cheer" })
+Secret("Mechanical Greench", "Winter Veil toy. Open the Ticking Present (level 40) under the tree in Ironforge or Orgrimmar. It can hold 5 Preserved Holly instead. Presents open from December 25 to January 2.", nil, nil, nil, { item = "Mechanical Greench", lvl = 40 })
+Secret("Red Winter Hat", "Cosmetic hat, Winter Veil only (now wearable by every class). A rare drop from monsters during the event; best odds from the dungeon bosses Archmage Arugal (Shadowfang Keep), War Master Voone (Lower Blackrock Spire), Emperor Dagran Thaurissan (Blackrock Depths), Mutanus the Devourer (Wailing Caverns), Twilight Lord Kelris (Blackfathom Deeps) and Cannon Master Willey (Stratholme).", nil, nil, nil, { item = "Red Winter Hat" })
+Secret("Green Winter Hat", "Cosmetic hat, Winter Veil only (now wearable by every class). A rare drop from monsters during the event; best odds from the dungeon bosses Edwin VanCleef (The Deadmines), Lorgus Jett (Blackfathom Deeps), Mutanus the Devourer (Wailing Caverns), Darkmaster Gandling (Scholomance), Goraluk Anvil (Upper Blackrock Spire) and Prince Tortheldrin (Dire Maul West).", nil, nil, nil, { item = "Green Winter Hat" })
+Secret("Winter Veil seasonal vendor items", "Tailoring patterns Green Winter Clothes (50s) and Red Winter Clothes, and the Leatherworking pattern Winter Boots (50s), from the seasonal vendor in Ironforge or Orgrimmar. The Winter Veil Disguise Kit is a quest reward that arrives by mail later. The Abominable Greench (level 36 elite, Alterac Mountains) drops Stolen Treats for You're a Mean One (starts at level 30).", nil, nil, nil, { item = { "Pattern: Green Winter Clothes", "Pattern: Red Winter Clothes", "Pattern: Winter Boots", "Winter Veil Disguise Kit" } })
 -- Barrow Deeps secret chain, found Dec 18
 Secret("Sonya's Darkened Glaive (Barrow Deeps, Quel'Shalla chain)", "Found Dec 18. Sonya Darkhallow, the last main boss of the Barrow Deeps raid, can drop Sonya's Darkened Glaive (a one-hand sword with -11 Stamina). Equip it and show it to Maerion Thaelemaches in Mount Hyjal, then to Lorekeeper Lydros in the Dire Maul library, then return to Maerion. Last step: kill the secret ninth boss Umbrinoth in the raid with the glaive equipped, to charge it. The result is Quel'Shalla, the Perfect Darkness: still the Stamina penalty, but adds Critical Strike, Attack Power and a demon-slaying on-hit effect, and it can replace Quel'Serra.", nil, nil, nil, { lvl = 60 })
 Secret("Linken's Boots of Iron (reported)", "Heavy boots in the Drowned City. The drop source is disputed, so check it in game.", nil, nil, nil, { item = "Linken's Boots of Iron" })
@@ -533,7 +539,7 @@ do
         "Savory Whimsyfin Delight", "Krol'dok Battlegear", "Legacy reward: Replica Ironforge Air Rifle (toy)",
         "Everlasting Silvermoon Shimmerwine", "Dwarven Tradeskill Signpost", "Orcish Tradeskill Signpost", "Unleashed Swarm",
         "Piccolo of the Flaming Fire", "Orb of Deception", "World Enlarger", "Steam Tonk Controller", "Snowmaster 9000",
-        "Centaur Banner Deployment Device", "Elune's Lantern",
+        "Centaur Banner Deployment Device", "Elune's Lantern", "Wand of Holiday Cheer", "Mechanical Greench",
     }
     local UNPLAYABLE = { "Taldramir (not playable yet)" }
     local GROUPS = {

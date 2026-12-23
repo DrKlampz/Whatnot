@@ -2,6 +2,7 @@
 
 ## v0.5.11
 
+- New: Winter Veil (December 15 to January 2): the Wand of Holiday Cheer and Mechanical Greench toys, the Red and Green Winter Hats (with the dungeon bosses that drop them best), and the seasonal vendor patterns, Disguise Kit and Greench quest.
 - Updated: the Barrow Deeps secret (Sonya's Darkened Glaive and Quel'Shalla) now lists the whole chain: Maerion Thaelemaches in Hyjal, Lorekeeper Lydros in Dire Maul, then the secret boss Umbrinoth.
 
 ## v0.5.10
