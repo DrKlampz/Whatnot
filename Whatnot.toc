@@ -17,6 +17,7 @@ Look.lua
 Changelog.lua
 LookSetup.lua
 MountData.lua
+PriceData.lua
 Data.lua
 QuestIds.lua
 Track.lua

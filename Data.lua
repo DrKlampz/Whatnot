@@ -38,6 +38,19 @@ ns.CATS = {
 local E = {}
 ns.Entries = E
 
+-- the cheapest vendor for an item that sells to your side ("A", "H" or both), from PriceData.lua
+function ns.VendorFor(item, side)
+    local list = ns.VendorPrices and ns.VendorPrices[item]
+    if not list then return nil end
+    local best
+    for _, v in ipairs(list) do
+        if v[6] == "" or side == nil or side == "" or v[6] == side then
+            if not best or v[1] < best[1] then best = v end
+        end
+    end
+    return best
+end
+
 local function slug(s) return (s:lower():gsub("[^%w]+", "")) end
 local function add(t)
     local z = t.zone and Z[t.zone]
@@ -546,8 +559,15 @@ do
         local zone
         local zn = how:match(" in ([^%.]+)%.$")
         if zn then zone = byName[zn:lower()] end
-        add({ cat = "mount", key = "mount:" .. spell, name = name, note = how, zone = zone, spell = spell, mountItem = item,
-            fac = side ~= "" and side or nil, class = cls ~= "" and cls or nil, lvl = lvl > 0 and lvl or nil })
+        local t = { cat = "mount", key = "mount:" .. spell, name = name, note = how, zone = zone, spell = spell, mountItem = item,
+            fac = side ~= "" and side or nil, class = cls ~= "" and cls or nil, lvl = lvl > 0 and lvl or nil }
+        -- a mount you buy: point the arrow at the vendor
+        local v = ns.VendorFor and ns.VendorFor(item, side)
+        if v then
+            t.map, t.x, t.y = v[3], v[4], v[5]
+            for k, zz in pairs(Z) do if zz[2] == v[3] then t.zone = k break end end
+        end
+        add(t)
     end
 end
 

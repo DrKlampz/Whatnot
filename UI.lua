@@ -470,6 +470,26 @@ local function RowTooltipBody(row)
     if e.lvl and e.lvl > 1 then need[#need + 1] = "level " .. e.lvl end
     if #need > 0 then G:AddLine(table.concat(need, "  |cff888888-|r  ")) end
 
+    -- price, for anything a vendor sells
+    do
+        local id
+        local itm = type(e.item) == "table" and e.item[1] or e.item
+        if tonumber(e.mountItem) and e.mountItem > 0 then id = e.mountItem
+        elseif type(itm) == "number" then id = itm
+        elseif type(itm) == "string" and GetItemInfo then
+            local _, l = GetItemInfo(itm)
+            id = l and tonumber(l:match("item:(%d+)"))
+        end
+        local v = id and ns.VendorFor and ns.VendorFor(id, T.Faction())
+        if v then
+            Section(G, "PRICE")
+            local coin = GetCoinTextureString and GetCoinTextureString(v[1]) or (math.floor(v[1] / 10000) .. "g")
+            local zname
+            if C_Map and C_Map.GetMapInfo then local ok, mi = pcall(C_Map.GetMapInfo, v[3]) if ok and mi then zname = mi.name end end
+            G:AddLine(coin .. "  |cffaaaaaa- " .. v[2] .. (zname and (", " .. zname) or "") .. "|r", 1, 1, 1, true)
+        end
+    end
+
     -- where
     local zone = e.zoneName or e.zone
     if zone or (e.place and e.place ~= "") then

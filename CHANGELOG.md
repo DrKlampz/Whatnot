@@ -4,6 +4,7 @@
 
 - New: a Mounts list. Every mount in the game, with where to get it (vendor and town, drop, quest), whether it is for your faction and class, and the riding level it needs. Whatnot ticks the ones you already have and shows "Mounts: 12 of 60" so you can see how many are left; it also works for your other characters in the alts window.
 - Changed: hovering a mount, book, toy or any other item in the list now shows the game's own tooltip for that item (or the spell, for class mounts), then Whatnot's lines under it (where to get it, who finished it, your progress).
+- New: anything a vendor sells now shows its price in the tooltip (with the vendor and town), and mounts you can buy point the Go arrow at that vendor.
 - Fixed: the Mounts section of Gear and perks listed other classes' mount quests (a warrior saw Paladin and Warlock rows). It now shows only yours, and the separate "Riding you missed" row is folded into the Paladin and Warlock mount entries. The Forsaken Paladin epic mount row is now called "Epic mount (Horde Paladin)".
 
 ## v0.5.11
