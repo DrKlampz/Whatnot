@@ -198,7 +198,7 @@ function T.CycleState(key)
     local nxt = s + 1
     if nxt > 2 then nxt = 0 end
     -- things with no "have" stage go straight to done
-    if e and (e.cat == "pet" or e.cat == "secret" or e.cat == "custom" or e.cat == "perk" or e.cat == "toy" or e.cat == "prof") and nxt == 1 then nxt = 2 end
+    if e and (e.cat == "pet" or e.cat == "mount" or e.cat == "secret" or e.cat == "custom" or e.cat == "perk" or e.cat == "toy" or e.cat == "prof") and nxt == 1 then nxt = 2 end
     T.SetState(key, nxt, "manual")
 end
 
@@ -228,6 +228,8 @@ local function FactionOK(e)
     local browsing = ns.db.cat == "perk" and ns.db.perkGroup
     -- Gear and perks always lists every class's entries (the sections divide them)
     if e.class and not browsing and e.cat ~= "perk" and e.class ~= ClassToken() then return false end
+    -- the Mounts section of Gear and perks is about you: other classes' mount quests are left out of it
+    if e.class and e.cat == "perk" and ns.db.cat == "perk" and ns.db.perkGroup == "Mounts" and e.class ~= ClassToken() then return false end
     return e.fac == nil or e.fac == T.Faction()
 end
 T.FactionOK = FactionOK
@@ -842,7 +844,35 @@ function T.ScanPetJournal()
     end
 end
 
+-- a mount is yours when you know its spell (or the mount journal, if this game has one, lists it as collected)
+function T.ScanMounts()
+    local known = {}
+    local J = C_MountJournal
+    if J and J.GetMountIDs and J.GetMountInfoByID then
+        local ok, ids = pcall(J.GetMountIDs)
+        if ok and type(ids) == "table" then
+            for _, id in ipairs(ids) do
+                local ok2, _, spellID, _, _, _, _, _, _, _, _, collected = pcall(J.GetMountInfoByID, id)
+                if ok2 and collected and tonumber(spellID) then known[spellID] = true end
+            end
+        end
+    end
+    local changed = false
+    for _, e in ipairs(all) do
+        if e.cat == "mount" and e.spell then
+            local has = known[e.spell]
+            if not has then
+                local ok, r = pcall(IsSpellKnown or function() end, e.spell)
+                has = ok and r
+            end
+            if has and T.Raise(e.key, 2, "mount") then changed = true end
+        end
+    end
+    return changed
+end
+
 function T.ScanCompanions()
+    pcall(T.ScanMounts)
     pcall(T.ScanPetJournal)
     if not (GetNumCompanions and GetCompanionInfo) then return end
     local n = GetNumCompanions("CRITTER") or 0
@@ -862,7 +892,7 @@ end
 
 local ev = CreateFrame("Frame")
 for _, e in ipairs({ "BAG_UPDATE_DELAYED", "QUEST_ACCEPTED", "QUEST_TURNED_IN", "QUEST_LOG_UPDATE", "COMPANION_LEARNED",
-    "COMPANION_UPDATE", "NEW_PET_ADDED", "PET_JOURNAL_LIST_UPDATE", "GOSSIP_SHOW", "QUEST_GREETING", "QUEST_DETAIL", "QUEST_PROGRESS", "QUEST_COMPLETE",
+    "COMPANION_UPDATE", "NEW_PET_ADDED", "NEW_MOUNT_ADDED", "SPELLS_CHANGED", "LEARNED_SPELL_IN_TAB", "PET_JOURNAL_LIST_UPDATE", "GOSSIP_SHOW", "QUEST_GREETING", "QUEST_DETAIL", "QUEST_PROGRESS", "QUEST_COMPLETE",
     "GOSSIP_CLOSED", "QUEST_FINISHED", "PLAYER_ENTERING_WORLD" }) do
     pcall(ev.RegisterEvent, ev, e)
 end
@@ -1134,7 +1164,7 @@ local function NearScan()
             local want = true
             if what == "tracked" then want = T.Pursued(e.key)
             elseif what == "books" then want = e.cat == "book"
-            elseif what == "found" then want = e.cat == "book" or e.cat == "pet" or e.cat == "toy" end
+            elseif what == "found" then want = e.cat == "book" or e.cat == "pet" or e.cat == "toy" or e.cat == "mount" end
             if want then
                 local dx, dy = T.Offset(e.map, e.x, e.y, pm, px, py)
                 if dx then
@@ -1151,7 +1181,7 @@ local function NearScan()
     if not found then return end
     nearSeen[found] = true
     local e = found
-    local kind = ({ book = "book", pet = "pet", toy = "toy", secret = "secret", perk = "reward", prof = "unlock" })[e.cat] or "find"
+    local kind = ({ book = "book", pet = "pet", mount = "mount", toy = "toy", secret = "secret", perk = "reward", prof = "unlock" })[e.cat] or "find"
     local place = e.place and (": " .. e.place) or ""
     ns.Print(("|cffffd100%s|r is close by (%d yards), a %s you do not have yet%s"):format(e.name, math.floor(fd + 0.5), kind, place))
     if db.nearbyScreen ~= false and UIErrorsFrame and UIErrorsFrame.AddMessage then

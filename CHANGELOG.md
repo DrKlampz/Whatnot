@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.12
+
+- New: a Mounts list. Every mount in the game, with where to get it (vendor and town, drop, quest), whether it is for your faction and class, and the riding level it needs. Whatnot ticks the ones you already have and shows "Mounts: 12 of 60" so you can see how many are left; it also works for your other characters in the alts window.
+- Fixed: the Mounts section of Gear and perks listed other classes' mount quests (a warrior saw Paladin and Warlock rows). It now shows only yours, and the separate "Riding you missed" row is folded into the Paladin and Warlock mount entries. The Forsaken Paladin epic mount row is now called "Epic mount (Horde Paladin)".
+
 ## v0.5.11
 
 - New: Winter Veil (December 15 to January 2): the Wand of Holiday Cheer and Mechanical Greench toys, the Red and Green Winter Hats (with the dungeon bosses that drop them best), and the seasonal vendor patterns, Disguise Kit and Greench quest.

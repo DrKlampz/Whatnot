@@ -12,6 +12,7 @@ local CATS = {
     { id = "book", name = "Library books" },
     { id = "bag", name = "Cozy Sleeping Bag" },
     { id = "pet", name = "Companion pets" },
+    { id = "mount", name = "Mounts" },
     { id = "secret", name = "Secrets and extras" },
     { id = "bagq", name = "Bags and storage" },
     { id = "perk", name = "Gear and perks" },
@@ -105,6 +106,10 @@ local function BarsFor(pursuedOnly)
     if Any("pet") then
         local total, have, done = T.Counts("pet")
         out[#out + 1] = { label = "Pets", done = done, have = 0, total = total, goal = total }
+    end
+    if Any("mount") then
+        local total, _, done = T.Counts("mount")
+        out[#out + 1] = { label = "Mounts", done = done, have = 0, total = total, goal = total }
     end
     if Any("secret") then
         local total, _, done = T.Counts("secret")
@@ -469,7 +474,7 @@ local function RowTooltipBody(row)
         local how = reward and (note:gsub("%s*[Rr]eward:%s*[^\n]+", "")) or note
         how = how:gsub("^%s+", ""):gsub("%s+$", "")
         if how ~= "" then
-            Section(G, e.cat == "pet" and "SOURCE" or "HOW TO GET IT")
+            Section(G, (e.cat == "pet" or e.cat == "mount") and "SOURCE" or "HOW TO GET IT")
             for _, line in ipairs(NoteLines(how)) do G:AddLine("|cff888888-|r " .. line, 0.92, 0.92, 0.92, true) end
         end
         if reward then
@@ -540,7 +545,7 @@ local function RefreshBody()
         end
         local bars = BarsFor(false)
         local primary
-        if db.cat == "book" then primary = "Library" elseif db.cat == "bag" then primary = "Sleeping Bag" elseif db.cat == "pet" then primary = "Pets" elseif db.cat == "secret" then primary = "Secrets" elseif db.cat == "bagq" then primary = "Bags" elseif db.cat == "perk" then primary = "Gear" elseif db.cat == "toy" then primary = "Toys and disguises" elseif db.cat == "prof" then primary = "Professions" end
+        if db.cat == "book" then primary = "Library" elseif db.cat == "bag" then primary = "Sleeping Bag" elseif db.cat == "pet" then primary = "Pets" elseif db.cat == "mount" then primary = "Mounts" elseif db.cat == "secret" then primary = "Secrets" elseif db.cat == "bagq" then primary = "Bags" elseif db.cat == "perk" then primary = "Gear" elseif db.cat == "toy" then primary = "Toys and disguises" elseif db.cat == "prof" then primary = "Professions" end
         local bar
         if db.cat == "all" or db.cat == "pursuing" then
             local tt, th, td = T.Counts(nil)
@@ -686,7 +691,7 @@ end
 
 -- all of my characters side by side: what each has done of each kind of thing
 local AF
-local ALT_COLS = { { "book", "Books" }, { "pet", "Pets" }, { "secret", "Secrets" }, { "bag", "Bag" }, { nil, "All" } }
+local ALT_COLS = { { "book", "Books" }, { "pet", "Pets" }, { "mount", "Mounts" }, { "secret", "Secrets" }, { "bag", "Bag" }, { nil, "All" } }
 function UI.ToggleAlts()
     if not AF then
         AF = CreateFrame("Frame", "WhatnotAltsFrame", UIParent, "BackdropTemplate")
@@ -1260,6 +1265,8 @@ local function Progress()
     lines[#lines + 1] = ("Sleeping Bag: step %d of %d done"):format(bd, bt)
     local pt, _, pd = T.Counts("pet")
     lines[#lines + 1] = ("Pets: %d of %d"):format(pd, pt)
+    local mt, _, md = T.Counts("mount")
+    lines[#lines + 1] = ("Mounts: %d of %d"):format(md, mt)
     local st, _, sd = T.Counts("secret")
     lines[#lines + 1] = ("Secrets: %d of %d"):format(sd, st)
     local qt, _, qd = T.Counts("bagq")
@@ -1408,7 +1415,7 @@ SlashCmdList["WHATNOT"] = function(msg)
         ns.Print("stopped tracking everything.")
     elseif cmd == "pursue" then
         local want = rest:lower()
-        local map = { book = "book", books = "book", bag = "bag", sleeping = "bag", pet = "pet", pets = "pet", secret = "secret", secrets = "secret", bags = "bagq", storage = "bagq", gear = "perk", perks = "perk", toys = "toy", toy = "toy", disguises = "toy", oddities = "toy", oddity = "toy", novelties = "toy", masquerade = "toy", prof = "prof", profession = "prof", professions = "prof", unlocks = "prof" }
+        local map = { book = "book", books = "book", bag = "bag", sleeping = "bag", pet = "pet", pets = "pet", mount = "mount", mounts = "mount", secret = "secret", secrets = "secret", bags = "bagq", storage = "bagq", gear = "perk", perks = "perk", toys = "toy", toy = "toy", disguises = "toy", oddities = "toy", oddity = "toy", novelties = "toy", masquerade = "toy", prof = "prof", profession = "prof", professions = "prof", unlocks = "prof" }
         local cat = map[want]
         if want ~= "all" and not cat then Help() return end
         local n = 0

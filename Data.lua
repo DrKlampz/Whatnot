@@ -26,6 +26,7 @@ ns.CATS = {
     { id = "book",   name = "Library books" },
     { id = "bag",    name = "Cozy Sleeping Bag" },
     { id = "pet",    name = "Companion pets" },
+    { id = "mount",  name = "Mounts" },
     { id = "secret", name = "Secrets and extras" },
     { id = "bagq",   name = "Bags and storage" },
     { id = "perk",   name = "Gear and perks" },
@@ -456,7 +457,7 @@ Perk("Horde Paladin quest rewards", "New Horde Paladin quests: Murlocs at the Ga
 Perk("Fire Sapta and Torch (Shaman)", "Alliance Shaman, Call of Fire (level 10, 5 steps). Rewards: Fire Sapta, the Torch of the Eternal Flame and your fire totem.", nil, nil, nil, { class = "SHAMAN", fac = "A", lvl = 10, item = "Torch of the Eternal Flame" })
 Perk("Epic mount (Warlock)", "Level 60: Dreadsteed. The class quests are in Dire Maul and need reagents that cost hundreds of gold.", nil, nil, nil, { class = "WARLOCK", lvl = 60 })
 Perk("Epic mount (Alliance Paladin)", "Level 60: Charger. Starts with Lord Grayson Shadowbreaker in Stormwind and runs through Judgment and Redemption. It needs expensive reagents.", "stormwind", nil, nil, { class = "PALADIN", fac = "A", lvl = 60 })
-Perk("Epic mount (Forsaken Paladin)", "A new Forsaken Paladin journey that starts at Bandarion Keep in Tirisfal Glades (Rediscovering the Light, Aramis Hammerhand at Deathknell). Blizzard says it ends in an epic mount at level 60 for Retribution.", "tirisfal", nil, nil, { class = "PALADIN", fac = "H", lvl = 60 })
+Perk("Epic mount (Horde Paladin)", "A new Forsaken Paladin journey that starts at Bandarion Keep in Tirisfal Glades (Rediscovering the Light, Aramis Hammerhand at Deathknell). Blizzard says it ends in an epic mount at level 60 for Retribution.", "tirisfal", nil, nil, { class = "PALADIN", fac = "H", lvl = 60 })
 Perk("Kyle's Gone Missing!", "A Mulgore quest brought back from the 2007 Make-A-Wish. It is live in Forever. You find Tender Strider Meat and use it to lure Kyle home. The giver and the reward are not confirmed yet.", "mulgore", nil, nil, { fac = "H" })
 Perk("Legacy reward: Replica Ironforge Air Rifle (toy)", "Earn 15 Legacy points. Points are shared across your whole account: reach levels 25, 45 and 60 on each class, crafting skill 150, 225 and 300, PvP ranks, Dungeon Spelunker tiers, raid conquests and exploration. Reward track and amounts come from beta data and may change.", nil, nil, nil, { item = "Replica Ironforge Air Rifle", acct = true })
 Perk("Legacy reward: Spectral Bear Tabard", "Earn 40 Legacy points (account-wide). The bear mount is at 55 and the cub pet at 25.", nil, nil, nil, { item = "Spectral Bear Tabard", acct = true })
@@ -476,10 +477,9 @@ Perk("Wide-Brimmed Fishing Hat (source unknown)", "A new fishing hat that adds a
 Perk("Flesh Eating Worm (lure)", "+75 fishing lure, needs fishing skill 100. Drops from the Rotted One in Duskwood.", "duskwood", nil, nil, { item = "Flesh Eating Worm" })
 Perk("Tightly Sealed Trunk (fishing drop)", "Comes up about 3 to 8 percent of open-water casts in Westfall, Silverpine Forest and the Barrens. Holds cloth, leather and potions.", nil, nil, nil, { item = "Tightly Sealed Trunk" })
 Perk("Free first mount: Black Stallion (Human)", "Level 40. Learn Apprentice Riding from Randal Hunter in Elwynn Forest, but do NOT take the 'Your First Horse' quest there. Pick that quest up in Menethil Harbor in the Wetlands (the Black Stallion seller there is Unger Statforth) and the Black Stallion shows up as a free choice. Reported by players; check it in game.", "wetlands", nil, nil, { fac = "A", lvl = 40 })
-Perk("Free class mount (Alliance Paladin)", "Level 40 quest The Tome of Nobility. It starts at the Mystic Ward in Ironforge or the Cathedral of Light in Stormwind. Reward: your Paladin mount, free, and since Nov 25 also Journeyman Riding.", nil, nil, nil, { class = "PALADIN", fac = "A", lvl = 40 })
-Perk("Free class mount (Warlock)", "Level 40 quest from Strahad Farsan in Ratchet, both factions. Reward: your Warlock mount, free, and since Nov 25 also Journeyman Riding. The level 60 Dreadsteed of Xoroth quest gives Journeyman Riding too.", "barrens", nil, nil, { class = "WARLOCK", lvl = 40 })
-Perk("Riding you missed (paladin and warlock)", "Paladins and warlocks who finished the epic mount quests before Nov 25 can get Journeyman Riding free: Danitha Morr (Bandarion Keep), Lord Grayson Shadowbreaker (Stormwind Cathedral), Zevrost (Cleft of Shadow, Orgrimmar) or Ursula Deline (Slaughtered Lamb, Stormwind). Since Dec 8, a paladin or warlock who skipped Apprentice Riding gets it the first time they mount their class mount after the quests. Skyborne pay 10 percent less for riding from Genn Fairweather on Zephras Isle.", nil, nil, nil, { lvl = 40 })
-Perk("Free class mount (Horde Paladin)", "Summon Warhorse at level 40 and Summon Forsaken Charger at level 60 come from class quests. The Forsaken charger quest is Justice and Retribution (the 12/8 patch notes name it). Other starting points are not confirmed yet.", nil, nil, nil, { class = "PALADIN", fac = "H", lvl = 40 })
+Perk("Free class mount (Alliance Paladin)", "Level 40 quest The Tome of Nobility. It starts at the Mystic Ward in Ironforge or the Cathedral of Light in Stormwind. Reward: your Paladin mount, free, and since Nov 25 also Journeyman Riding.\nRiding: if you skipped Apprentice Riding, you now get it the first time you mount your class mount after the quests. If you finished the epic mount quests before Nov 25, the trainers Danitha Morr (Bandarion Keep), Lord Grayson Shadowbreaker (Stormwind Cathedral), Zevrost (Cleft of Shadow, Orgrimmar) or Ursula Deline (Slaughtered Lamb, Stormwind) give you Journeyman Riding free.", nil, nil, nil, { class = "PALADIN", fac = "A", lvl = 40 })
+Perk("Free class mount (Warlock)", "Level 40 quest from Strahad Farsan in Ratchet, both factions. Reward: your Warlock mount, free, and since Nov 25 also Journeyman Riding.\nRiding: if you skipped Apprentice Riding, you now get it the first time you mount your class mount after the quests. If you finished the epic mount quests before Nov 25, the trainers Danitha Morr (Bandarion Keep), Lord Grayson Shadowbreaker (Stormwind Cathedral), Zevrost (Cleft of Shadow, Orgrimmar) or Ursula Deline (Slaughtered Lamb, Stormwind) give you Journeyman Riding free. The level 60 Dreadsteed of Xoroth quest gives Journeyman Riding too.", "barrens", nil, nil, { class = "WARLOCK", lvl = 40 })
+Perk("Free class mount (Horde Paladin)", "Summon Warhorse at level 40 and Summon Forsaken Charger at level 60 come from class quests. The Forsaken charger quest is Justice and Retribution (the 12/8 patch notes name it). Other starting points are not confirmed yet. Riding: if you skipped Apprentice Riding, you now get it the first time you mount your class mount after the quests. If you finished the epic mount quests before Nov 25, the trainers Danitha Morr (Bandarion Keep), Lord Grayson Shadowbreaker (Stormwind Cathedral), Zevrost (Cleft of Shadow, Orgrimmar) or Ursula Deline (Slaughtered Lamb, Stormwind) give you Journeyman Riding free.", nil, nil, nil, { class = "PALADIN", fac = "H", lvl = 40 })
 -- Class-only quest rewards and abilities (from player guides, some from the beta; rewards and levels can be a little off)
 Perk("Warrior starter weapon chain", "Level 10 class quest at your race's warrior trainer. The chain ends with a choice of axe, dagger, mace or sword.", nil, nil, nil, { class = "WARRIOR", lvl = 10 })
 Perk("Fire Hardened armor (Alliance Warrior)", "Levels 20 to 30. Start with Yorus Barleybrew; the chain leads to Fire Hardened armor.", nil, nil, nil, { class = "WARRIOR", fac = "A", lvl = 20 })
@@ -535,6 +535,22 @@ Perk("Tier 0.5 set: Battlegear of Heroism (Warrior)", "Dungeon Set 2, level 58 a
 -- Tidy-up pass: toys and disguises live together, and "Gear and perks" is split into readable groups.
 -- Keys were made when each entry was added, so anything you ticked or tracked stays ticked.
 ---------------------------------------------------------------------------
+---------------------------------------------------------------------------
+-- Mounts: every mount the game knows, with where it comes from (MountData.lua)
+---------------------------------------------------------------------------
+do
+    local byName = {}
+    for k, z in pairs(Z) do byName[z[1]:lower()] = k end
+    for _, m in ipairs(ns.MountData or {}) do
+        local spell, name, item, side, lvl, how, cls = m[1], m[2], m[3], m[4], m[5], m[6], m[7]
+        local zone
+        local zn = how:match(" in ([^%.]+)%.$")
+        if zn then zone = byName[zn:lower()] end
+        add({ cat = "mount", key = "mount:" .. spell, name = name, note = how, zone = zone, spell = spell, mountItem = item,
+            fac = side ~= "" and side or nil, class = cls ~= "" and cls or nil, lvl = lvl > 0 and lvl or nil })
+    end
+end
+
 do
     local TOYS = {
         "Alcaz Operative Disguise", "Traveler's Symbols", "Scarlet Hearthstone (reported)", "Scarlet Banner",

@@ -16,6 +16,7 @@ IssueLog.lua
 Look.lua
 Changelog.lua
 LookSetup.lua
+MountData.lua
 Data.lua
 QuestIds.lua
 Track.lua
