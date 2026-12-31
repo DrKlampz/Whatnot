@@ -427,11 +427,36 @@ local function RowTooltipBody(row)
     G:SetOwner(row, "ANCHOR_RIGHT")
     if G.SetMinimumWidth then G:SetMinimumWidth(280) end
 
-    -- header: icon, name, then a one-line chip row
-    local icon
-    local it = type(e.item) == "table" and e.item[1] or e.item
-    if it and GetItemInfo then local _, _, _, _, _, _, _, _, _, ic = GetItemInfo(it) icon = ic end
-    G:AddLine((icon and ("|T" .. icon .. ":20|t ") or "") .. "|cffffd100" .. e.name .. "|r", 1, 1, 1, true)
+    -- header: the game's own tooltip for the item (or the spell, for a mount with no item), so it reads exactly like the real one;
+    -- only when the game has nothing to show do we draw our own icon and name
+    local native = false
+    do
+        local itm = type(e.item) == "table" and e.item[1] or e.item
+        local link
+        if tonumber(e.mountItem) and e.mountItem > 0 then link = "item:" .. e.mountItem
+        elseif type(itm) == "number" then link = "item:" .. itm
+        elseif type(itm) == "string" and GetItemInfo then local _, l = GetItemInfo(itm) link = l end
+        if link and G.SetHyperlink then
+            local ok = pcall(G.SetHyperlink, G, link)
+            if ok and G:NumLines() > 0 then
+                local l1 = _G["GameTooltipTextLeft1"] and _G["GameTooltipTextLeft1"]:GetText()
+                native = l1 and l1 ~= "" and not l1:find("Retrieving", 1, true)
+            end
+        end
+        if not native and e.spell and G.SetSpellByID then
+            local ok = pcall(G.SetSpellByID, G, e.spell)
+            if ok and G:NumLines() > 0 then native = true end
+        end
+        if not native then G:ClearLines() end
+    end
+    if not native then
+        local icon
+        local it = type(e.item) == "table" and e.item[1] or e.item
+        if it and GetItemInfo then local _, _, _, _, _, _, _, _, _, ic = GetItemInfo(it) icon = ic end
+        G:AddLine((icon and ("|T" .. icon .. ":20|t ") or "") .. "|cffffd100" .. e.name .. "|r", 1, 1, 1, true)
+    else
+        G:AddLine(" ")
+    end
     local chips = "|c" .. (CAT_COLOR[e.cat] or "ffcccccc") .. (CAT_WORD[e.cat] or "Collectible") .. "|r   |c" .. STATE_HEX[st] .. STATE_WORD[st] .. "|r"
     if T.Pursued(e.key) then chips = chips .. "   |cff66ddfftracking|r" end
     G:AddLine(chips)
