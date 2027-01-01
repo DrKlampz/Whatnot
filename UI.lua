@@ -399,6 +399,29 @@ local function WithHeaders(list)
 end
 
 ns.PerkGroup = PerkGroup
+
+-- mounts: one drop-down per race (and class, raid, battleground), closed until you open it
+local function MountHeaders(list)
+    local groups, order = {}, {}
+    for _, e in ipairs(list) do
+        local g = e.mgrp or "Other mounts"
+        if not groups[g] then groups[g] = {} order[#order + 1] = g end
+        table.insert(groups[g], e)
+    end
+    local rank = {}
+    for i, g in ipairs(ns.MOUNT_GROUP_ORDER or {}) do rank[g] = i end
+    table.sort(order, function(a, b) return (rank[a] or 99) < (rank[b] or 99) end)
+    local open = ns.db.mountOpen or {}
+    local out = {}
+    for _, g in ipairs(order) do
+        local done = 0
+        for _, e in ipairs(groups[g]) do if T.State(e.key) >= 2 then done = done + 1 end end
+        local isOpen = open[g] and true or false
+        out[#out + 1] = { header = g, count = #groups[g], done = done, toggle = g, isOpen = isOpen }
+        if isOpen then for _, e in ipairs(groups[g]) do out[#out + 1] = e end end
+    end
+    return out
+end
 -- the groups that have something in them, in display order
 local function PerkGroupsPresent()
     local have = {}
@@ -627,7 +650,8 @@ local function RefreshBody()
         for _, e in ipairs(list) do if T.Pursued(e.key) then tracking = tracking + 1 end end
         W.count:SetText(("%d shown, %d tracked"):format(#list, tracking))
         local display = list
-        if db.cat == "perk" and not db.perkGroup and (db.sort or "list") == "list" and #list > 0 then display = WithHeaders(list) end
+        if db.cat == "perk" and not db.perkGroup and (db.sort or "list") == "list" and #list > 0 then display = WithHeaders(list)
+        elseif db.cat == "mount" and (db.sort or "list") == "list" and #list > 0 then display = MountHeaders(list) end
         local nrows = math.min(MAXROWS, math.max(5, math.floor(db.listRows or 12)))
         local maxOff = math.max(0, #display - nrows)
         W.offset = math.min(math.max(W.offset or 0, 0), maxOff)
@@ -638,6 +662,7 @@ local function RefreshBody()
             if e and e.header then
                 -- a divider with a header: no tick box or buttons, just the group name and a line under it
                 r.entry = nil
+                r.hdr = e.toggle
                 r.box:Hide() r.go:Hide() r.track:Hide() r.have:SetText("") r.sub:SetText("")
                 if not r.div then
                     r.div = r:CreateTexture(nil, "ARTWORK")
@@ -649,9 +674,14 @@ local function RefreshBody()
                 r.div:Show()
                 r.name:ClearAllPoints()
                 r.name:SetPoint("LEFT", r, "LEFT", 14, 2)
-                r.name:SetText(("|cffffd100%s|r  |cff888888(%d)|r"):format(e.header, e.count or 0))
+                if e.toggle then
+                    r.name:SetText(("|cffffd100%s %s|r  |cff888888(%d of %d done)|r"):format(e.isOpen and "-" or "+", e.header, e.done or 0, e.count or 0))
+                else
+                    r.name:SetText(("|cffffd100%s|r  |cff888888(%d)|r"):format(e.header, e.count or 0))
+                end
                 r:Show()
             elseif e then
+                r.hdr = nil
                 r.box:Show() r.go:Show() r.track:Show()
                 if r.div then r.div:Hide() end
                 r.name:ClearAllPoints()
@@ -687,6 +717,7 @@ local function RefreshBody()
                 r:Show()
             else
                 r.entry = nil
+                r.hdr = nil
                 if r.div then r.div:Hide() end
                 r:Hide()
             end
@@ -993,6 +1024,12 @@ local function BuildWindow()
         r:SetScript("OnEnter", function(self) if not self.entry then return end self.hl:Show() RowTooltip(self) end)
         r:SetScript("OnLeave", function(self) self.hl:Hide() GameTooltip:Hide() UI.HidePreview() end)
         r:SetScript("OnClick", function(self, btn)
+            if self.hdr then
+                ns.db.mountOpen = ns.db.mountOpen or {}
+                ns.db.mountOpen[self.hdr] = not ns.db.mountOpen[self.hdr] or nil
+                UI.Refresh()
+                return
+            end
             local e = self.entry
             if not e then return end
             if btn == "RightButton" and e.custom then UI.AskDelete(e) return end

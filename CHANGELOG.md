@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.13
+
+- Changed: the Mounts list is now grouped into drop-downs: Human, Dwarf, Night Elf, Gnome, Orc, Undead, Tauren, Troll, class mounts, raid and battleground mounts, and Zephras Isle. Click a group to open or close it; each shows how many you have. They start closed.
+- Changed: anything with no known source is no longer listed, in any category (33 mounts plus 5 other entries: the "Mounts with no known source yet" note, the Hidden Blade clue, the battle mage sword, the wide-brimmed fishing hat and the Alliance Mage Dalaran teleport). They come back when a source is found.
+
 ## v0.5.12
 
 - New: a Mounts list. Every mount in the game, with where to get it (vendor and town, drop, quest), whether it is for your faction and class, and the riding level it needs. Whatnot ticks the ones you already have and shows "Mounts: 12 of 60" so you can see how many are left; it also works for your other characters in the alts window.

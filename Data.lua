@@ -554,12 +554,29 @@ Perk("Tier 0.5 set: Battlegear of Heroism (Warrior)", "Dungeon Set 2, level 58 a
 do
     local byName = {}
     for k, z in pairs(Z) do byName[z[1]:lower()] = k end
+    -- which drop-down group a mount sits in: its race by the kind of animal, else class, raid or battleground
+    local function MountGroup(name, cls)
+        local n = name:lower()
+        if cls ~= "" then return "Class mounts" end
+        if n:find("qiraji") or n:find("razzashi") or n:find("zulian") or n:find("deathcharger") or n:find("frostwolf howler") or n:find("stormpike") then return "Raids and battlegrounds" end
+        if n:find("skeletal") then return "Undead" end
+        if n:find("horse") or n:find("stallion") or n:find("mare") or n:find("steed") or n:find("palomino") then return "Human" end
+        if n:find("ram") then return "Dwarf" end
+        if n:find("saber") or n:find("tiger") or n:find("dawnsaber") then return "Night Elf" end
+        if n:find("mechanostrider") or n:find("battlestrider") then return "Gnome" end
+        if n:find("wolf") then return "Orc" end
+        if n:find("raptor") then return "Troll" end
+        if n:find("kodo") then return "Tauren" end
+        if n:find("galestrider") then return "Zephras Isle" end
+        return "Other mounts"
+    end
+    ns.MOUNT_GROUP_ORDER = { "Human", "Dwarf", "Night Elf", "Gnome", "Orc", "Undead", "Tauren", "Troll", "Class mounts", "Raids and battlegrounds", "Zephras Isle", "Other mounts" }
     for _, m in ipairs(ns.MountData or {}) do
         local spell, name, item, side, lvl, how, cls = m[1], m[2], m[3], m[4], m[5], m[6], m[7]
         local zone
         local zn = how:match(" in ([^%.]+)%.$")
         if zn then zone = byName[zn:lower()] end
-        local t = { cat = "mount", key = "mount:" .. spell, name = name, note = how, zone = zone, spell = spell, mountItem = item,
+        local t = { cat = "mount", key = "mount:" .. spell, name = name, note = how, zone = zone, spell = spell, mountItem = item, mgrp = MountGroup(name, cls),
             fac = side ~= "" and side or nil, class = cls ~= "" and cls or nil, lvl = lvl > 0 and lvl or nil }
         -- a mount you buy: point the arrow at the vendor
         local v = ns.VendorFor and ns.VendorFor(item, side)
@@ -596,4 +613,22 @@ do
     for g, list in pairs(GROUPS) do
         for _, n in ipairs(list) do local e = find(n) if e then e.grp = g end end
     end
+end
+
+---------------------------------------------------------------------------
+-- Nothing is listed without a known source: an entry that only says nobody knows where it comes from is left out
+---------------------------------------------------------------------------
+do
+    local MARKS = { "no source is listed", "nobody has found where it comes from", "nobody has found how to get", "source is unknown", "no known source" }
+    local kept, hidden = {}, 0
+    for _, e in ipairs(E) do
+        local text = ((e.note or "") .. " " .. (e.name or "")):lower()
+        local none = false
+        for _, m in ipairs(MARKS) do if text:find(m, 1, true) then none = true break end end
+        if e.name == "Hidden Blade (podcast clue)" or e.name == "Ability: Teleport Dalaran (Alliance Mage)" then none = true end
+        if none then hidden = hidden + 1 else kept[#kept + 1] = e end
+    end
+    for i = #E, 1, -1 do E[i] = nil end
+    for i, e in ipairs(kept) do E[i] = e end
+    ns.HiddenNoSource = hidden
 end
