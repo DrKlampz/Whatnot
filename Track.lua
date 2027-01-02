@@ -627,16 +627,13 @@ function T.SetWaypoint(e, quiet)
     local sig = ("%s:%s:%s:%s"):format(t.map, t.x, t.y, mode)
     if quiet and sig == lastWp then return true end
     lastWp = sig
-    if mode == "blizzard" or mode == "both" then
+    do
         if C_Map and C_Map.SetUserWaypoint and UiMapPoint and UiMapPoint.CreateFromCoordinates then
             pcall(function()
                 C_Map.SetUserWaypoint(UiMapPoint.CreateFromCoordinates(t.map, t.x / 100, t.y / 100))
                 if C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then C_SuperTrack.SetSuperTrackedUserWaypoint(true) end
             end)
         end
-    end
-    if (mode == "tomtom" or mode == "both") and TomTom and TomTom.AddWaypoint then
-        pcall(TomTom.AddWaypoint, TomTom, t.map, t.x / 100, t.y / 100, { title = e.name, from = "Whatnot", persistent = false, minimap = true, world = true })
     end
     if not quiet then ns.Print(("waypoint set: %s, %s"):format(e.name, Where({ zoneName = t.zone, x = t.x, y = t.y }))) end
     return true
@@ -1148,6 +1145,9 @@ end)
 ---------------------------------------------------------------------------
 -- Nearby: a notice when something you have not got yet is close by
 ---------------------------------------------------------------------------
+-- only collectibles lying out in the world set this off, which is the library books. Mount vendors, quest givers, quest
+-- chain steps and the rest stay quiet; they are still in the list, and on the map when tracked
+local PINGS = { book = true }
 local nearSeen = {}   -- entry -> true while you stay near it; cleared once you walk away
 local function NearScan()
     local db = ns.db
@@ -1160,11 +1160,9 @@ local function NearScan()
     local what = db.nearbyWhat or "all"
     local found, fd
     for _, e in ipairs(all) do
-        if e.map == pm and e.x and e.cat ~= "bag" and FactionOK(e) and LevelOK(e) and T.State(e.key) == 0 then
+        if e.map == pm and e.x and PINGS[e.cat] and FactionOK(e) and LevelOK(e) and T.State(e.key) == 0 then
             local want = true
-            if what == "tracked" then want = T.Pursued(e.key)
-            elseif what == "books" then want = e.cat == "book"
-            elseif what == "found" then want = e.cat == "book" or e.cat == "pet" or e.cat == "toy" or e.cat == "mount" end
+            if what == "tracked" then want = T.Pursued(e.key) end
             if want then
                 local dx, dy = T.Offset(e.map, e.x, e.y, pm, px, py)
                 if dx then

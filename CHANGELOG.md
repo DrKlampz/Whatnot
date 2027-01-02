@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.5.18
+
+- Changed: the "is close by" notice is now only for library books you are missing. Mounts, quest givers, quest chains, pets, toys and gear no longer set it off. They are all still in the list, and anything you track still shows on the map and the arrow.
+- Fixed: the list window came up empty after the character, Show and Sort pickers (a tooltip on the pickers broke building the rest of the window). Everything shows again.
+
+## 0.5.17
+
+- New: the tracker window has a small x in its corner. It hides the tracker and everything you track keeps showing on the map, minimap and arrow. Bring the tracker back with the Tracker button in the list or the "Show the tracker" option.
+
+## 0.5.16
+
+- Changed: "Waypoint type" is now just the game waypoint arrow or None. The other arrow choices are gone, and a saved choice of one of them becomes the game waypoint.
+
+## 0.5.15
+
+- New: the choices inside the Show, Sort and character drop-downs now have tooltips saying what each one does.
+- New: every row in the options window (checkboxes, sliders, choices, color swatches, buttons and text boxes, including the Look tabs) has a hover tooltip. Whatnot's own options explain what they do; the look settings get a plain line on how to use the control.
+
+## 0.5.14
+
+- New: every control in the list window now has a hover tooltip: the character picker, Show and Sort, the two filter tick boxes, Closest to me, My alts, Track all shown, Untrack all shown, Add my own, Go to next, Tracker, Options, the progress bar and the close buttons. In My alts, hover a character to see their counts for each kind. Entries already had tooltips.
+
 ## v0.5.13
 
 - Changed: the Mounts list is now grouped into drop-downs: Human, Dwarf, Night Elf, Gnome, Orc, Undead, Tauren, Troll, class mounts, raid and battleground mounts, and Zephras Isle. Click a group to open or close it; each shows how many you have. They start closed.

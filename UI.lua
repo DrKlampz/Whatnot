@@ -23,6 +23,26 @@ local CATS = {
 UI.CATS = CATS
 local SORTS = { { "list", "Guide order" }, { "zone", "This zone first" }, { "level", "Level" }, { "distance", "Nearest first" } }
 UI.SORTS = SORTS
+local CAT_TIPS = {
+    pursuing = "Only the things you have chosen to track.",
+    all = "Every collectible, in one list.",
+    book = "Library books to find and hand in.",
+    bag = "The steps of the Cozy Sleeping Bag chain.",
+    pet = "Companion pets you can collect.",
+    mount = "Mounts, and where to get them.",
+    secret = "Secrets and extras that are easy to miss.",
+    bagq = "Bags and storage upgrades.",
+    perk = "Gear and perks worth having.",
+    toy = "Toys and disguises.",
+    prof = "Professions and what unlocks them.",
+    custom = "Things you added yourself.",
+}
+local SORT_TIPS = {
+    list = "In the order the guide lists them.",
+    zone = "What is in your current zone first.",
+    level = "Lowest level first.",
+    distance = "The nearest to you first.",
+}
 
 local function CatName(id)
     if id == "perk" and ns.db and ns.db.perkGroup then return "Gear and perks: " .. ns.db.perkGroup end
@@ -39,6 +59,18 @@ local function Btn(parent, text, w, onClick)
     b:SetText(text)
     b:SetScript("OnClick", onClick)
     return b
+end
+
+-- a hover tooltip on any control: a gold heading and a plain explanation
+local function Tip(f, title, text)
+    f:HookScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText(type(title) == "function" and title() or title, 1, 0.82, 0)
+        local t = type(text) == "function" and text() or text
+        if t and t ~= "" then GameTooltip:AddLine(t, 1, 1, 1, true) end
+        GameTooltip:Show()
+    end)
+    f:HookScript("OnLeave", function() GameTooltip:Hide() end)
 end
 
 local function Dist(d)
@@ -260,14 +292,23 @@ local function MakeDropdown(label, y, getChoices, onPick, width)
                 it.hl = it:CreateTexture(nil, "BACKGROUND") it.hl:SetAllPoints() it.hl:SetColorTexture(1, 1, 1, 0.12) it.hl:Hide()
                 it.text = it:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
                 it.text:SetPoint("LEFT", 8, 0) it.text:SetPoint("RIGHT", -8, 0) it.text:SetJustifyH("LEFT")
-                it:SetScript("OnEnter", function(s) s.hl:Show() end)
-                it:SetScript("OnLeave", function(s) s.hl:Hide() end)
+                it:SetScript("OnEnter", function(s)
+                    s.hl:Show()
+                    if s.tip and s.tip ~= "" then
+                        GameTooltip:SetOwner(s, "ANCHOR_RIGHT")
+                        GameTooltip:SetText(s.tipTitle or "", 1, 0.82, 0)
+                        GameTooltip:AddLine(s.tip, 1, 1, 1, true)
+                        GameTooltip:Show()
+                    end
+                end)
+                it:SetScript("OnLeave", function(s) s.hl:Hide() GameTooltip:Hide() end)
                 menu.items[i] = it
             end
             it:ClearAllPoints()
             it:SetPoint("TOPLEFT", menu, "TOPLEFT", 4, -4 - (i - 1) * 22)
             it:SetPoint("TOPRIGHT", menu, "TOPRIGHT", -4, -4 - (i - 1) * 22)
             it.text:SetText(c.label)
+            it.tip = c.tip it.tipTitle = (c.label or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("^%s+", "")
             if c.current then it.text:SetTextColor(1, 0.82, 0) else it.text:SetTextColor(1, 1, 1) end
             it:SetScript("OnClick", function() CloseMenu() onPick(c.id) end)
             it:Show()
@@ -778,6 +819,7 @@ function UI.ToggleAlts()
         tinsert(UISpecialFrames, "WhatnotAltsFrame")
         local t = AF:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge") t:SetPoint("TOPLEFT", 12, -10) t:SetText("My characters")
         local x = CreateFrame("Button", nil, AF, "UIPanelCloseButton") x:SetPoint("TOPRIGHT", 2, 2)
+        Tip(x, "Close", "Closes this table. Escape does the same.")
         AF.rows = {}
     end
     if AF:IsShown() then AF:Hide() return end
@@ -798,9 +840,22 @@ function UI.ToggleAlts()
             r = { name = AF:CreateFontString(nil, "OVERLAY", "GameFontHighlight"), cols = {} }
             r.name:SetPoint("TOPLEFT", 12, -36 - i * 20)
             for j = 1, #ALT_COLS do r.cols[j] = AF:CreateFontString(nil, "OVERLAY", "GameFontHighlight") r.cols[j]:SetPoint("TOPLEFT", 150 + (j - 1) * 62, -36 - i * 20) end
+            r.hit = CreateFrame("Frame", nil, AF)
+            r.hit:SetPoint("TOPLEFT", 8, -36 - i * 20 + 2) r.hit:SetSize(150 + #ALT_COLS * 62, 18) r.hit:EnableMouse(true)
+            Tip(r.hit, function() return r.key and r.key:gsub("%-.*$", "") or "" end, function()
+                local k, lines = r.key, {}
+                if not k then return "" end
+                for _, cc in ipairs(ALT_COLS) do
+                    local total, _, done = T.CharCounts(k, cc[1])
+                    if total > 0 then lines[#lines + 1] = ("%s: %d of %d done"):format(cc[2], done, total) end
+                end
+                return table.concat(lines, "\n")
+            end)
             AF.rows[i] = r
         end
         local c = ns.db.chars[k]
+        r.key = k
+        if r.hit then r.hit:Show() end
         local col = c.faction == "H" and "|cffff6060" or (c.faction == "A" and "|cff60a8ff" or "|cffffffff")
         r.name:SetText(col .. k:gsub("%-.*$", "") .. "|r" .. ((c.level and c.level > 0) and ("  |cff9a9a9a" .. c.level .. "|r") or ""))
         for j, cc in ipairs(ALT_COLS) do
@@ -810,7 +865,7 @@ function UI.ToggleAlts()
         end
         r.name:Show() for j = 1, #ALT_COLS do r.cols[j]:Show() end
     end
-    for i = #keys + 1, #AF.rows do AF.rows[i].name:Hide() for j = 1, #ALT_COLS do AF.rows[i].cols[j]:Hide() end end
+    for i = #keys + 1, #AF.rows do if AF.rows[i].hit then AF.rows[i].hit:Hide() end AF.rows[i].name:Hide() for j = 1, #ALT_COLS do AF.rows[i].cols[j]:Hide() end end
     AF:SetSize(150 + #ALT_COLS * 62 + 20, 48 + (#keys + 1) * 20)
     AF:ClearAllPoints() AF:SetPoint("TOPLEFT", W, "TOPRIGHT", 6, 0)
     AF:Show()
@@ -846,6 +901,7 @@ local function BuildWindow()
     W.titleFS:SetText("Whatnot")
     local close = CreateFrame("Button", nil, W, "UIPanelCloseButton")
     close:SetPoint("TOPRIGHT", 2, 2)
+    Tip(close, "Close", "Closes the list. Escape does the same.")
 
     W.closest = Btn(W, "Closest to me", 110, function()
         if ReadOnly() then return end
@@ -858,8 +914,10 @@ local function BuildWindow()
         UI.Refresh()
     end)
     W.closest:SetPoint("TOPLEFT", 12, -36)
+    Tip(W.closest, "Closest to me", "Finds the nearest thing you still need, starts tracking it and points your map arrow at it.")
     W.altsBtn = Btn(W, "My alts", 62, function() UI.ToggleAlts() end)
     W.altsBtn:SetPoint("LEFT", W.closest, "RIGHT", 4, 0)
+    Tip(W.altsBtn, "My alts", "Opens a table of every character you have played: how many books, pets, mounts, secrets and bag steps each one has done.")
     W.who = MakeDropdown("", -36, function()
         local out, me = {}, T.Me()
         local keys = {}
@@ -872,18 +930,18 @@ local function BuildWindow()
         for _, k in ipairs(keys) do
             local c = ns.db.chars[k]
             local col = c.faction == "H" and "|cffff6060" or (c.faction == "A" and "|cff60a8ff" or "|cffffffff")
-            out[#out + 1] = { id = k, label = col .. k:gsub("%-.*$", "") .. "|r" .. (k == me and "  (you)" or "") .. ((c.level and c.level > 0) and ("  " .. c.level) or "") .. (function() local tt, _, dd = T.CharCounts(k) return tt > 0 and ("  |cff9a9a9a" .. dd .. "/" .. tt .. "|r") or "" end)(), current = (k == cur) }
+            out[#out + 1] = { id = k, tip = (k == me) and "Your own list. You can tick things and track them here." or ("Look at " .. k:gsub("%-.*$", "") .. "'s progress. Other characters are read only."), label = col .. k:gsub("%-.*$", "") .. "|r" .. (k == me and "  (you)" or "") .. ((c.level and c.level > 0) and ("  " .. c.level) or "") .. (function() local tt, _, dd = T.CharCounts(k) return tt > 0 and ("  |cff9a9a9a" .. dd .. "/" .. tt .. "|r") or "" end)(), current = (k == cur) }
         end
         return out
     end, function(id) ns.db.viewChar = (id ~= T.Me()) and id or nil W.offset = 0 UI.Refresh() end, 230)
     W.cat = MakeDropdown("Show", -64, function()
         local out = {}
         for _, c in ipairs(CATS) do
-            out[#out + 1] = { id = c.id, label = c.name, current = ns.db.cat == c.id and not (c.id == "perk" and ns.db.perkGroup) }
+            out[#out + 1] = { id = c.id, tip = CAT_TIPS[c.id], label = c.name, current = ns.db.cat == c.id and not (c.id == "perk" and ns.db.perkGroup) }
             if c.id == "perk" then
                 -- gear and perks split by section: general, fishing, mounts, then each class
                 for _, g in ipairs(PerkGroupsPresent()) do
-                    out[#out + 1] = { id = "perk:" .. g, label = "    " .. g, current = ns.db.cat == "perk" and ns.db.perkGroup == g }
+                    out[#out + 1] = { id = "perk:" .. g, tip = "Only the " .. g .. " part of gear and perks.", label = "    " .. g, current = ns.db.cat == "perk" and ns.db.perkGroup == g }
                 end
             end
         end
@@ -895,11 +953,17 @@ local function BuildWindow()
     end)
     W.sort = MakeDropdown("Sort", -88, function()
         local out = {}
-        for _, s in ipairs(SORTS) do out[#out + 1] = { id = s[1], label = s[2], current = ns.db.sort == s[1] } end
+        for _, s in ipairs(SORTS) do out[#out + 1] = { id = s[1], tip = SORT_TIPS[s[1]], label = s[2], current = ns.db.sort == s[1] } end
         return out
     end, function(id) ns.db.sort = id UI.Refresh() end)
 
+    Tip(W.who.frame, "Character", "Pick whose progress to look at. Each character keeps its own list. Other characters are read only.")
+    Tip(W.cat.frame, "Show", "Choose what the list shows: books, pets, mounts, secrets, the bag chain, gear and perks, or everything. Gear and perks can be split by section.")
+    Tip(W.sort.frame, "Sort", "Choose the order of the list.")
+
     W.bar = MakeBar(W)
+    W.bar:EnableMouse(true)
+    Tip(W.bar, "Progress", function() return W.bar.text and W.bar.text:GetText() or "" end)
     W.bar:SetPoint("TOPLEFT", 12, -118) W.bar:SetPoint("TOPRIGHT", -12, -118)
     W.info = W:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     W.info:SetPoint("TOPLEFT", 12, -136) W.info:SetWidth(496) W.info:SetJustifyH("LEFT") W.info:SetHeight(26)
@@ -919,6 +983,8 @@ local function BuildWindow()
     end
     W.cbDone = Check("Hide finished", 12, -164, function() return ns.db.hideDone end, function(v) ns.db.hideDone = v W.offset = 0 T.keepShown = nil end)
     W.cbZone = Check("This zone only", 150, -164, function() return ns.db.thisZoneOnly end, function(v) ns.db.thisZoneOnly = v W.offset = 0 end)
+    Tip(W.cbDone, "Hide finished", "Leaves out everything you have already finished. One you just ticked stays until you reopen the list, so you can undo a mis-click.")
+    Tip(W.cbZone, "This zone only", "Shows only what can be found in the zone you are standing in.")
     W.count = W:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     W.count:SetPoint("TOPRIGHT", -14, -168) W.count:SetTextColor(0.65, 0.65, 0.7)
 
@@ -928,12 +994,14 @@ local function BuildWindow()
         UI.Refresh()
     end)
     all:SetPoint("TOPLEFT", 12, -190)
+    Tip(all, "Track all shown", "Starts tracking every unfinished entry in the list as it is filtered now, so they show on your maps.")
     local none = Btn(W, "Untrack all shown", 130, function()
         if ReadOnly() then return end
         for _, e in ipairs(W.shown or {}) do T.SetPursued(e.key, false) end
         UI.Refresh()
     end)
     none:SetPoint("LEFT", all, "RIGHT", 6, 0)
+    Tip(none, "Untrack all shown", "Stops tracking every entry in the list as it is filtered now.")
     local tick = Btn(W, "Tick all shown", 110, function()
         if ReadOnly() then return end
         for _, e in ipairs(W.shown or {}) do if T.State(e.key) < 2 then T.SetState(e.key, 2, "manual") end end
@@ -1059,13 +1127,17 @@ local function BuildWindow()
     W.empty:SetPoint("TOP", W, "TOP", 0, -TOP_LIST - 20) W.empty:SetWidth(400) W.empty:SetTextColor(0.7, 0.7, 0.75)
 
     local add = Btn(W, "Add my own", 90, UI.AskAdd) add:SetPoint("BOTTOMLEFT", 10, 8)
+    Tip(add, "Add my own", "Adds something of your own to the list, with a note, so you can track it like the rest.")
     local go = Btn(W, "Go to next", 90, function()
         local a = P.live.active
         if a then T.SetWaypoint(a) else ns.Print("you are not tracking anything. Press Track on something in the list first.") end
     end)
     go:SetPoint("LEFT", add, "RIGHT", 4, 0)
+    Tip(go, "Go to next", "Points your map arrow at the thing you are currently tracking.")
     local tr = Btn(W, "Tracker", 70, function() ns.db.tracker = not ns.db.tracker UI.RefreshTracker() end) tr:SetPoint("LEFT", go, "RIGHT", 4, 0)
+    Tip(tr, "Tracker", "Shows or hides the small tracker on your screen with everything you are tracking.")
     local op = Btn(W, "Options", 70, function() UI.OpenOptions() end) op:SetPoint("LEFT", tr, "RIGHT", 4, 0)
+    Tip(op, "Options", "Look, map pins, the tracker and notices.")
     W.status = W:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     W.status:SetPoint("BOTTOMLEFT", 12, 34) W.status:SetWidth(496) W.status:SetJustifyH("LEFT")
     W.status:SetTextColor(0.65, 0.65, 0.7)
@@ -1129,6 +1201,22 @@ local function BuildTracker()
     TR.titleFS = TR:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     TR.titleFS:SetPoint("TOPLEFT", 8, -6)
     TR.titleFS:SetText("Whatnot")
+    -- a small X: hide the tracker and carry on tracking through the map pins and arrow
+    TR.x = CreateFrame("Button", nil, TR)
+    TR.x:SetSize(16, 16) TR.x:SetPoint("TOPRIGHT", -4, -4)
+    TR.x.t = TR.x:CreateFontString(nil, "OVERLAY", "GameFontNormal") TR.x.t:SetPoint("CENTER") TR.x.t:SetText("x")
+    TR.x:SetScript("OnClick", function()
+        ns.db.tracker = false UI.RefreshTracker()
+        ns.Print("tracker hidden. What you track still shows on the map and minimap. The Tracker button in the list, or Options, brings it back.")
+    end)
+    TR.x:SetScript("OnEnter", function(self)
+        self.t:SetTextColor(1, 1, 1)
+        GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+        GameTooltip:SetText("Hide the tracker", 1, 0.82, 0)
+        GameTooltip:AddLine("Closes this window. What you track still shows on the map and minimap. Turn it back on with the Tracker button in the list or in Options.", 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+    TR.x:SetScript("OnLeave", function(self) self.t:SetTextColor(1, 0.82, 0) GameTooltip:Hide() end)
     TR.count = TR:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     TR.count:SetPoint("TOPRIGHT", -8, -8)
     TR.rows = {}

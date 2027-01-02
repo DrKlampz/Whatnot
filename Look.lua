@@ -2525,6 +2525,39 @@ local function MakeRow(parent, id, row, isExtra)
             if not eb:HasFocus() then eb:SetText(type(v) == "string" and v or "") end
         end
     end
+    -- a hover tooltip on every control: the row's own tip, the add-on's tip for this label (cfg.tips), or a plain line for its kind
+    if row.kind ~= "note" then
+        local GENERIC = { check = "Click to turn this on or off.", slider = "Drag to change the value.", cycle = "Click to go to the next choice. Right-click goes back.",
+            color = "Click to pick a color.", button = "Click to do it.", text = "Type here, then press Enter." }
+        local function TipText()
+            local t = row.tip
+            if not t and cfg and cfg.tips then t = type(cfg.tips) == "function" and cfg.tips(row) or cfg.tips[row.label] end
+            return t
+        end
+        local function Show(self)
+            if not (GameTooltip and GameTooltip.SetOwner) then return end
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            GameTooltip:SetText(row.label, 1, 0.82, 0, 1, true)
+            local t = TipText()
+            if t then GameTooltip:AddLine(t, 1, 1, 1, true) end
+            local g = GENERIC[row.kind]
+            if g then GameTooltip:AddLine(g, 0.7, 0.7, 0.7, true) end
+            GameTooltip:Show()
+        end
+        local function Hide() if GameTooltip then GameTooltip:Hide() end end
+        local function Hook(f)
+            if f.HookScript then f:HookScript("OnEnter", Show) f:HookScript("OnLeave", Hide) end
+        end
+        c:EnableMouse(true)
+        Hook(c)
+        local function Kids(f)
+            for _, k in ipairs({ f:GetChildren() }) do
+                if k.IsMouseEnabled and k:IsMouseEnabled() or k:IsObjectType("Button") or k:IsObjectType("Slider") or k:IsObjectType("EditBox") then Hook(k) end
+                Kids(k)
+            end
+        end
+        Kids(c)
+    end
     return w
 end
 

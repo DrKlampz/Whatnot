@@ -45,15 +45,15 @@ ns.DEFAULTS = {
     edgePins = true,           -- pins past the minimap edge stick to the rim as direction markers
     -- waypoint
     autoWaypoint = true,       -- point the Blizzard waypoint arrow at the active target
-    waypoint = "blizzard",     -- blizzard, tomtom, both, none
+    waypoint = "blizzard",     -- blizzard or none
     autoNearest = true,        -- the active target is the nearest pursued one
     -- notices
     noticePickup = true,       -- chat line when a tracked thing is picked up or finished
     noticeZone = true,         -- chat line when you enter a zone that has pursued things
     noticeSound = true,        -- small sound when a step is finished
-    nearby = true,             -- warn when something I have not got is close by
+    nearby = true,             -- warn when a library book I have not got is close by
     nearbyRange = 80,          -- yards
-    nearbyWhat = "all",        -- all, tracked, books, found
+    nearbyWhat = "all",        -- all, tracked
     nearbyScreen = true,       -- also show it in the middle of the screen
     nearbyWaypoint = false,    -- point the waypoint at it
     noticeLibrarian = true,    -- remind me about books in my bags at the librarian
@@ -95,6 +95,8 @@ f:SetScript("OnEvent", function(_, event, arg)
     if event == "ADDON_LOADED" and arg == ADDON_NAME then
         WhatnotDB = WhatnotDB or {}
         ns.db = Merge(WhatnotDB, ns.DEFAULTS)
+        if ns.db.waypoint ~= "none" then ns.db.waypoint = "blizzard" end   -- only the game waypoint or nothing
+        if ns.db.nearbyWhat ~= "tracked" then ns.db.nearbyWhat = "all" end   -- the old books and found choices mean the same now
     elseif event == "PLAYER_LOGIN" then
         ns.Fire("login")
     end

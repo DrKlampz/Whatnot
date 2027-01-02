@@ -2,7 +2,7 @@
 ## Title: |cff66ddffWhatnot|r
 ## Notes: Tracks the things worth collecting: library books, the Cozy Sleeping Bag, early big bags, perks, companion pets and secrets. Detects what you have finished, tracks every step, and guides you with an on-screen tracker, travel hints (zeppelins, flight masters), and pins on the world map and minimap.
 ## Author: David
-## Version: @project-version@
+## Version: v0.5.18
 ## Category: Collections
 ## X-License: MIT
 ## X-Curse-Project-ID: 1815676

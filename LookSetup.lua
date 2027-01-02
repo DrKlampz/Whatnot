@@ -2,6 +2,55 @@ local ADDON_NAME, ns = ...
 -- Customization (see Look.lua). Opens from the minimap button (Alt-click) or /whatnot options.
 if not ns.WinLook then return end
 
+
+-- plain explanations shown when you hover a row (the row's label is the key)
+local TIPS = {
+    ["Show the tracker"] = "The small on-screen list of everything you are tracking, with the distance to each.",
+    ["Things shown in the tracker"] = "How many lines the tracker shows at most.",
+    ["Order"] = "Nearest first, or in the guide's order.",
+    ["Show the steps still to come under the Sleeping Bag"] = "Lists the later steps of the Cozy Sleeping Bag chain under the current one.",
+    ["Show travel advice (zeppelin, boat, flight master)"] = "Tells you which zeppelin, boat or flight path gets you there when it is on another continent or island.",
+    ["Show distance in yards"] = "Adds how far away each line is.",
+    ["Show the progress bars (solid = done, lighter = in hand, like rested XP)"] = "Bars under the tracker showing how much of each kind you have finished and how much you are holding.",
+    ["Hide the tracker while nothing is pursued"] = "The tracker disappears when you are not tracking anything.",
+    ["Hide the tracker while the world map is open"] = "Keeps the tracker out of the way of the world map.",
+    ["Progress bar: finished"] = "The color of the finished part of a progress bar.",
+    ["Progress bar: in hand but not handed in"] = "The color of the part you hold but have not handed in yet.",
+    ["Pins on the world map"] = "Shows markers on the world map for the things you are after.",
+    ["Pins on the minimap"] = "Shows markers on the minimap for the things you are after.",
+    ["Which pins"] = "Only what you track, everything you are missing in this zone, or everything you are missing anywhere.",
+    ["World map pin size"] = "How big the world map markers are.",
+    ["Minimap pin size"] = "How big the minimap markers are.",
+    ["Put names under world map pins"] = "Writes the name under each marker on the world map.",
+    ["Pins past the minimap edge stay on the rim as direction markers"] = "A marker that is off the minimap sits on its edge and points the way.",
+    ["Pulse the glow on the active target"] = "The marker for your current target gently pulses so it is easy to spot.",
+    ["Active target color"] = "The color of your current target's marker.",
+    ["Pin tint (white = none)"] = "Tints every marker. White leaves them as they are.",
+    ["Pick the nearest pursued thing automatically"] = "Makes the closest thing you are tracking your current target as you move.",
+    ["Point the waypoint arrow at the active target"] = "Sets your map arrow to your current target.",
+    ["Waypoint type"] = "Which arrow to point at your target.",
+    ["Start on"] = "What the list shows when you open it.",
+    ["Sort by"] = "The order of the list.",
+    ["Rows shown"] = "How many rows the list window shows at once.",
+    ["Show things for"] = "Only things your faction can do, or both factions.",
+    ["Hide things well above my level"] = "Leaves out things far above your level.",
+    ["...how many levels above counts as well above"] = "How many levels above you counts as too high.",
+    ["Hide what I have finished"] = "Leaves out everything you have finished.",
+    ["Only this zone"] = "Shows only what is in the zone you are in.",
+    ["Show coordinates"] = "Adds the map coordinates to each entry.",
+    ["Show the hints (where to look, what to click)"] = "Adds the short how-to lines to tooltips.",
+    ["Show the minimap button"] = "Shows or hides the button on your minimap.",
+    ["Chat line when I pick something up or finish a step"] = "Prints a line in chat when you pick something up or finish a step.",
+    ["Chat line when I enter a zone with things I pursue"] = "Prints a line in chat when you enter a zone that has things you track.",
+    ["Small sound when a step is finished"] = "Plays a short sound when a step is finished.",
+    ["Remind me about books in my bags when I meet a librarian"] = "Reminds you of books in your bags when you stand near a librarian.",
+    ["Tell me when a library book I do not have is close by"] = "Warns you when a library book you are missing is close.",
+    ["Warn about"] = "Which books count for the close-by warning.",
+    ["Warn me within"] = "How close something must be before you are warned.",
+    ["Also show it in the middle of the screen"] = "Shows the warning in the middle of the screen as well as in chat.",
+    ["Point the waypoint at it when it is close"] = "Points your arrow at the close-by thing.",
+}
+
 local function Options()
     local L = ns.WinLook
     local db = function() return ns.db end
@@ -40,7 +89,7 @@ local function Options()
         { id = "target", title = "Active target and waypoint", rows = {
             L.Kon("Pick the nearest pursued thing automatically", db, "autoNearest", live),
             L.Kon("Point the waypoint arrow at the active target", db, "autoWaypoint", live),
-            L.Choice("Waypoint type", db, "waypoint", { { "blizzard", "Game waypoint arrow" }, { "tomtom", "TomTom" }, { "both", "Both" }, { "none", "None" } }),
+            L.Choice("Waypoint type", db, "waypoint", { { "blizzard", "Game waypoint arrow" }, { "none", "None" } }),
             L.Note("Without the automatic pick, click a line in the list or tracker to choose the active target."),
         } },
         { id = "list", title = "List", rows = {
@@ -61,8 +110,8 @@ local function Options()
             L.Kon("Chat line when I enter a zone with things I pursue", db, "noticeZone"),
             L.Kon("Small sound when a step is finished", db, "noticeSound"),
             L.Kon("Remind me about books in my bags when I meet a librarian", db, "noticeLibrarian"),
-            L.Kon("Tell me when a book or collectable I do not have is close by", db, "nearby"),
-            L.Choice("Warn about", db, "nearbyWhat", { { "all", "Everything I have not got" }, { "found", "Books, pets and toys" }, { "books", "Books only" }, { "tracked", "Only what I track" } }),
+            L.Kon("Tell me when a library book I do not have is close by", db, "nearby"),
+            L.Choice("Warn about", db, "nearbyWhat", { { "all", "Every book I am missing" }, { "tracked", "Only books I track" } }),
             L.Choice("Warn me within", db, "nearbyRange", { { 40, "40 yards" }, { 80, "80 yards" }, { 120, "120 yards" }, { 200, "200 yards" }, { 350, "350 yards" } }),
             L.Kon("Also show it in the middle of the screen", db, "nearbyScreen"),
             L.Koff("Point the waypoint at it when it is close", db, "nearbyWaypoint"),
@@ -73,6 +122,7 @@ end
 
 ns.WinLook.Setup({
     options = Options,
+    tips = TIPS,
     title = "Whatnot",
     slash = "whatnotlook",
     media = "Interface\\AddOns\\Whatnot\\Media\\",
